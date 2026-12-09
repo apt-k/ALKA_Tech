@@ -10,7 +10,6 @@
 <div class="wrap">
     <section class="hero">
         <div>
-            <div class="eyebrow"><i class="dot"></i> Koleksi Presisi Furnitur</div>
             <h1>Katalog Produk</h1>
             <p>Mebel aluminium &amp; kaca berkualitas tinggi dengan ukuran standar dan opsi kustomisasi presisi untuk interior kontemporer.</p>
         </div>

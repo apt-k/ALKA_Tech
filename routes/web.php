@@ -19,7 +19,8 @@ Route::get('/katalog/{id}', [KatalogController::class, 'show'])->whereNumber('id
 
 // ---------- Login pelanggan ----------
 Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
-Route::post('/login/dev', [CustomerAuthController::class, 'devLogin'])->name('login.dev');
+Route::get('/auth/google', [CustomerAuthController::class, 'redirectToGoogle'])->name('google.redirect');
+Route::get('/auth/google/callback', [CustomerAuthController::class, 'handleGoogleCallback'])->name('google.callback');
 Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth:customer')->group(function () {

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Customer;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
 
 class CustomerAuthController extends Controller
 {
@@ -15,23 +16,47 @@ class CustomerAuthController extends Controller
             return redirect()->route('katalog.index');
         }
 
-        return view('auth.login');
+        return view('auth.login', [
+            // Tombol "Lanjutkan pengajuan kustom" tampil bila pengguna datang dari alur kustomisasi
+            'untukKustom' => str_contains((string) session('url.intended'), '/kustomisasi'),
+        ]);
     }
 
-    // SEMENTARA: hanya aktif di APP_ENV=local, untuk menguji alur keranjang sebelum login Google dibuat.
-    public function devLogin(Request $r)
+    public function redirectToGoogle()
     {
-        abort_unless(app()->environment('local'), 404);
+        return Socialite::driver('google')->redirect();
+    }
 
-        $data = $r->validate([
-            'nama_customer' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:150'],
-        ]);
+    public function handleGoogleCallback(Request $r)
+    {
+        try {
+            $google = Socialite::driver('google')->user();
+        } catch (\Throwable $e) {
+            report($e);
 
-        $customer = Customer::firstOrCreate(
-            ['email' => $data['email']],
-            ['nama_customer' => $data['nama_customer']]
-        );
+            return redirect()->route('login')->with('error', 'Login dengan Google gagal. Silakan coba lagi.');
+        }
+
+        $email = $google->getEmail();
+
+        if (! $email) {
+            return redirect()->route('login')->with('error', 'Akun Google tidak menyediakan alamat email.');
+        }
+
+        // Cocokkan lewat google_id, atau email (untuk akun yang sudah ada tetapi belum terhubung)
+        $customer = Customer::where('google_id', $google->getId())
+            ->orWhere('email', $email)
+            ->first();
+
+        if ($customer) {
+            $customer->update(['google_id' => $google->getId()]);
+        } else {
+            $customer = Customer::create([
+                'nama_customer' => $google->getName() ?: $email,
+                'email' => $email,
+                'google_id' => $google->getId(),
+            ]);
+        }
 
         Auth::guard('customer')->login($customer);
         $r->session()->regenerate();
