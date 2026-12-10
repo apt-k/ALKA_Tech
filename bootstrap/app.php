@@ -11,12 +11,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(function ($request) {
-            return $request->is('admin', 'admin/*')
-                ? route('admin.login')
-                : route('login');
-        });
-    })
+
+    $middleware->redirectGuestsTo(function ($request) {
+        return $request->is('admin', 'admin/*')
+            ? route('admin.login')
+            : route('login');
+    });
+
+    // Pengecualian CSRF khusus notifikasi Midtrans
+    $middleware->validateCsrfTokens(
+        except: ['midtrans/notification']
+    );
+
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

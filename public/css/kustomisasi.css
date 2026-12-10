@@ -1,0 +1,1005 @@
+/* =========================================
+   HALAMAN KUSTOMISASI ALKA TECH
+========================================= */
+
+.custom-page {
+    padding: 18px 0 12px;
+}
+
+.custom-heading {
+    margin-bottom: 24px;
+}
+
+.custom-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 5px;
+}
+
+.custom-eyebrow span {
+    background: #e5ebff;
+    color: var(--navy);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.custom-eyebrow small {
+    color: #718096;
+    font-size: 11px;
+}
+
+.custom-heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 4px 0;
+}
+
+.custom-heading p {
+    max-width: 680px;
+    color: #667085;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   LAYOUT UTAMA
+========================================= */
+
+.custom-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(340px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.custom-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.custom-right {
+    min-width: 0;
+}
+
+
+/* =========================================
+   CARD UTAMA
+========================================= */
+
+.custom-main-card,
+.custom-customer-card,
+.custom-summary-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(13, 31, 69, .055);
+}
+
+.custom-main-card {
+    padding: 20px;
+}
+
+
+/* =========================================
+   HEADER PRODUK
+========================================= */
+
+.custom-product-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #e7eaf2;
+    padding-bottom: 12px;
+    margin-bottom: 13px;
+}
+
+.custom-product-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.custom-product-heading p {
+    font-size: 11px;
+    color: #737d8e;
+    line-height: 1.5;
+}
+
+.custom-fit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef1ff;
+    color: #1553c7;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   FOTO PRODUK
+========================================= */
+
+.custom-product-image {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    position: relative;
+    overflow: hidden;
+    background: #e9edf5;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+}
+
+.custom-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.custom-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #8490a5;
+    font-size: 13px;
+}
+
+.custom-image-placeholder i {
+    font-size: 42px;
+}
+
+.custom-image-tags {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.custom-image-tags span,
+.custom-image-size {
+    background: rgba(13, 31, 69, .85);
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.custom-image-size {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.custom-image-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 9px 11px;
+    background: #f2f4ff;
+    border-radius: 8px;
+    color: #697386;
+    font-size: 10.5px;
+}
+
+.custom-image-note i {
+    color: var(--blue);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   BAGIAN PILIHAN SPESIFIKASI
+========================================= */
+
+.custom-section {
+    margin-top: 17px;
+}
+
+.custom-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.custom-section-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.custom-section-heading h3 i {
+    color: #1760c5;
+    font-size: 14px;
+}
+
+.custom-section-heading small {
+    font-size: 9.5px;
+    color: #667085;
+    text-align: right;
+}
+
+
+/* =========================================
+   PILIHAN UKURAN
+========================================= */
+
+.custom-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.custom-choice {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.custom-choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.custom-choice-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 52px;
+    padding: 8px 10px;
+    background: #f0f1fc;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.custom-choice-card strong {
+    color: #172b4d;
+    font-size: 9.5px;
+    line-height: 1.5;
+    font-weight: 800;
+}
+
+.custom-choice-card small {
+    color: #758096;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.custom-choice input:checked + .custom-choice-card {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.custom-choice input:checked + .custom-choice-card strong,
+.custom-choice input:checked + .custom-choice-card small {
+    color: #fff;
+}
+
+.custom-choice:hover .custom-choice-card {
+    border-color: #8ba5df;
+}
+
+
+/* INPUT DIMENSI CUSTOM */
+
+.custom-extra-size {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f3f5ff;
+    border-radius: 8px;
+}
+
+.custom-extra-size[hidden] {
+    display: none !important;
+}
+
+.custom-extra-size label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.custom-extra-size input {
+    width: 100%;
+    padding: 11px 12px;
+    background: #fff;
+    border: 1px solid #e0e5f1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+}
+
+.custom-extra-size input:focus {
+    border-color: var(--blue);
+}
+
+.custom-extra-size small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    color: #738096;
+}
+
+
+/* =========================================
+   PILIHAN MODEL PINTU
+========================================= */
+
+.custom-model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.custom-model-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 37px;
+    padding: 8px 5px;
+    border-radius: 7px;
+    background: #f0f1fc;
+    color: #253651;
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    transition: .2s;
+}
+
+.custom-model-card i {
+    font-size: 12px;
+}
+
+.custom-choice input:checked + .custom-model-card {
+    background: var(--navy);
+    color: #fff;
+}
+
+.custom-choice:hover .custom-model-card {
+    border-color: #8ba5df;
+}
+
+
+/* =========================================
+   PILIHAN WARNA FINISHING
+========================================= */
+
+.custom-color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.custom-color-card {
+    min-height: 60px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #f0f1fc;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.custom-color-card strong {
+    font-size: 10px;
+    color: #26344c;
+}
+
+.custom-choice input:checked + .custom-color-card {
+    border-color: #d3dcf4;
+    background: #e6eafa;
+}
+
+.color-circle {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.color-circle i {
+    display: none;
+    color: #fff;
+    font-size: 11px;
+}
+
+.custom-choice input:checked + .custom-color-card .color-circle i {
+    display: block;
+}
+
+.color-circle.silver {
+    background: #cbd3df;
+    color: #334155;
+}
+
+.color-circle.silver i {
+    color: #475569;
+}
+
+.color-circle.black {
+    background: #111827;
+}
+
+.color-circle.bronze {
+    background: #4a210b;
+}
+
+
+/* =========================================
+   CATATAN TAMBAHAN
+========================================= */
+
+.custom-section textarea {
+    width: 100%;
+    min-height: 55px;
+    resize: vertical;
+    padding: 12px;
+    background: #f0f1fc;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.custom-section textarea:focus {
+    border-color: #8ba5df;
+    background: #fff;
+}
+
+.custom-section textarea::placeholder {
+    color: #8791a4;
+}
+
+
+/* =========================================
+   DATA PELANGGAN
+========================================= */
+
+.custom-customer-card {
+    padding: 20px;
+}
+
+.custom-customer-heading {
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e7eaf2;
+}
+
+.custom-customer-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.custom-customer-heading h2 i {
+    color: var(--blue);
+}
+
+.custom-customer-heading p {
+    margin-top: 3px;
+    color: #758096;
+    font-size: 10px;
+}
+
+.custom-form-group {
+    margin-bottom: 15px;
+}
+
+.custom-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.custom-input-wrap {
+    position: relative;
+}
+
+.custom-input-wrap input,
+.custom-input-wrap textarea {
+    width: 100%;
+    padding: 11px 38px 11px 12px;
+    border: 1px solid transparent;
+    outline: none;
+    border-radius: 8px;
+    background: #f0f1fc;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.custom-input-wrap input {
+    height: 40px;
+}
+
+.custom-input-wrap textarea {
+    min-height: 75px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.custom-input-wrap input:focus,
+.custom-input-wrap textarea:focus {
+    border-color: #9aafe2;
+    background: #fff;
+}
+
+.custom-input-wrap i {
+    position: absolute;
+    top: 12px;
+    right: 11px;
+    color: #8993a7;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.custom-textarea-wrap i {
+    top: 13px;
+}
+
+
+/* =========================================
+   ESTIMASI ONGKIR
+========================================= */
+
+.custom-shipping-card {
+    margin-top: 21px;
+    padding: 15px;
+    background: #f0f2ff;
+    border-radius: 9px;
+}
+
+.shipping-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.shipping-title span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #263651;
+}
+
+.shipping-title span i {
+    color: #1760c5;
+    font-size: 14px;
+}
+
+.shipping-title strong {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.shipping-description {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.shipping-description em {
+    font-size: 9px;
+    color: #788398;
+}
+
+.shipping-description span {
+    color: #1760c5;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   INFORMASI DATA
+========================================= */
+
+.custom-data-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 15px;
+    padding: 11px;
+    background: #f0f2ff;
+    color: #67738b;
+    border-radius: 8px;
+    font-size: 9.5px;
+    line-height: 1.5;
+}
+
+.custom-data-note i {
+    color: var(--blue);
+    font-size: 14px;
+    flex: none;
+}
+
+
+/* =========================================
+   KEUNGGULAN ALKA TECH
+========================================= */
+
+.custom-benefits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    padding-top: 16px;
+    margin-top: 15px;
+    border-top: 1px solid #e8ebf3;
+}
+
+.custom-benefits > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.custom-benefits > div > i {
+    font-size: 15px;
+    color: #1760c5;
+}
+
+.custom-benefits span {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.custom-benefits strong {
+    color: var(--navy);
+    font-size: 9px;
+}
+
+.custom-benefits small {
+    color: #778196;
+    font-size: 9px;
+}
+
+
+/* =========================================
+   RINGKASAN PENGAJUAN
+========================================= */
+
+.custom-summary-card {
+    padding: 19px 20px;
+}
+
+.custom-summary-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e7eaf2;
+    margin-bottom: 13px;
+}
+
+.custom-summary-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.custom-summary-heading h2 i {
+    color: #1760c5;
+}
+
+.custom-draft {
+    background: #f0f2fc;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 9px;
+    color: #65718a;
+    white-space: nowrap;
+}
+
+.custom-summary-content {
+    padding: 10px 12px;
+    background: #f8f9ff;
+    border-radius: 8px;
+}
+
+.custom-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 10px;
+}
+
+.custom-summary-row > span {
+    color: #616b7d;
+    flex: 0 0 auto;
+}
+
+.custom-summary-row > strong {
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.custom-summary-row.summary-note {
+    border-top: 1px solid #e2e6f0;
+    margin-top: 5px;
+    padding-top: 10px;
+}
+
+.custom-summary-row.summary-note strong {
+    font-style: italic;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   INFORMASI HARGA
+========================================= */
+
+.custom-price-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    margin-top: 13px;
+    background: #eef0ff;
+    border-radius: 8px;
+}
+
+.custom-price-info > i {
+    color: #1760c5;
+    font-size: 17px;
+    flex: none;
+}
+
+.custom-price-info strong {
+    display: block;
+    color: var(--navy);
+    font-size: 9.5px;
+    line-height: 1.5;
+}
+
+.custom-price-info p {
+    margin-top: 3px;
+    color: #657187;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   TOMBOL
+========================================= */
+
+.custom-action {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.custom-submit-button {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    font-family: inherit;
+}
+
+.custom-submit-button:hover {
+    background: #1a376b;
+}
+
+.custom-cancel-button {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 17px;
+    background: #f0f1fc;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.custom-cancel-button:hover {
+    background: #e4e8fa;
+}
+
+
+/* =========================================
+   VALIDASI ERROR
+========================================= */
+
+.custom-error {
+    display: block;
+    color: #dc2626;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+    .custom-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-right {
+        order: -1;
+    }
+
+    .custom-customer-card {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 600px) {
+
+    .custom-page {
+        padding-top: 14px;
+    }
+
+    .custom-page .wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .custom-heading h1 {
+        font-size: 27px;
+    }
+
+    .custom-heading p {
+        font-size: 11px;
+    }
+
+    .custom-main-card,
+    .custom-customer-card,
+    .custom-summary-card {
+        padding: 15px;
+    }
+
+    .custom-product-heading {
+        flex-wrap: wrap;
+    }
+
+    .custom-product-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .custom-choice-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .custom-model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-model-card {
+        min-height: 40px;
+    }
+
+    .custom-color-grid {
+        gap: 5px;
+    }
+
+    .custom-color-card {
+        min-height: 58px;
+    }
+
+    .custom-section-heading {
+        align-items: flex-start;
+    }
+
+    .custom-section-heading small {
+        max-width: 110px;
+    }
+
+    .custom-image-size {
+        font-size: 8px;
+        right: 7px;
+        bottom: 7px;
+    }
+
+    .custom-image-tags {
+        left: 7px;
+        bottom: 7px;
+    }
+
+    .custom-image-tags span {
+        font-size: 8px;
+    }
+
+    .custom-summary-heading {
+        flex-wrap: wrap;
+    }
+
+    .custom-action {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-cancel-button {
+        min-height: 38px;
+    }
+
+    .custom-benefits {
+        gap: 8px;
+    }
+
+}

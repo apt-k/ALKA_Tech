@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class DetailPesanan extends Model
 {
     protected $table = 'detail_pesanan';
-    protected $primaryKey = 'id_detail_pesanan';
+
+    protected $primaryKey = 'id_detail';
+
     protected $fillable = [
         'id_pesanan',
         'id_produk',
@@ -16,7 +18,7 @@ class DetailPesanan extends Model
         'harga_satuan',
     ];
 
-    protected function cats(): array
+    protected function casts(): array
     {
         return [
             'harga_satuan' => 'decimal:2',
@@ -25,11 +27,19 @@ class DetailPesanan extends Model
 
     public function pesanan(): BelongsTo
     {
-        return $this->belongsTo(Pesanan::class, 'id_pesanan', 'id_pesanan');
+        return $this->belongsTo(
+            Pesanan::class,
+            'id_pesanan',
+            'id_pesanan'
+        );
     }
 
     public function produk(): BelongsTo
     {
-        return $this->belongsTo(Produk::class, 'id_produk', 'id_produk');
+        return $this->belongsTo(
+            Produk::class,
+            'id_produk',
+            'id_produk'
+        );
     }
 }

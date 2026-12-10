@@ -1,0 +1,878 @@
+/* ==================================
+   PENGAJUAN PEMESANAN ALKA TECH
+================================== */
+
+.checkout-page {
+    padding-top: 16px;
+    padding-bottom: 45px;
+}
+
+/* Breadcrumb */
+
+.checkout-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 11px;
+    color: #788398;
+}
+
+.checkout-breadcrumb strong {
+    color: var(--navy);
+}
+
+
+/* Progress */
+
+.checkout-progress {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #9aa3b5;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.progress-step span {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    background: #e9ecf7;
+    color: #8993a7;
+    border-radius: 50%;
+    font-size: 10px;
+}
+
+.progress-step.completed span {
+    background: #dfe6ff;
+    color: var(--navy);
+}
+
+.progress-step.active {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.progress-step.active span {
+    background: var(--navy);
+    color: white;
+}
+
+.progress-line {
+    width: 32px;
+    height: 1px;
+    background: #dce1eb;
+}
+
+.progress-line.active {
+    background: var(--blue);
+}
+
+
+/* Judul */
+
+.checkout-heading {
+    margin-bottom: 24px;
+}
+
+.checkout-heading-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    background: #e9edff;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 6px;
+}
+
+.checkout-heading h1 {
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.checkout-heading p {
+    font-size: 12px;
+    color: #687386;
+}
+
+
+/* Layout */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(350px, .92fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-left,
+.checkout-right {
+    min-width: 0;
+}
+
+.checkout-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* Card formulir */
+
+.checkout-form-card,
+.checkout-summary-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(13, 31, 69, .05);
+}
+
+.checkout-form-card {
+    padding: 26px 28px;
+    border-top: 5px solid var(--navy);
+}
+
+.checkout-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.checkout-card-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.checkout-card-heading h2 i {
+    font-size: 18px;
+}
+
+.checkout-card-heading p {
+    color: #788398;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.checkout-card-heading > span {
+    flex: none;
+    padding: 5px 9px;
+    background: #f0f2fb;
+    color: var(--navy);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* Form fields */
+
+.checkout-field {
+    margin-bottom: 20px;
+}
+
+.checkout-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.checkout-label-row label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.checkout-label-row small {
+    color: #788398;
+    font-size: 10px;
+    text-align: right;
+}
+
+.checkout-input-wrap {
+    position: relative;
+}
+
+.checkout-input-wrap > i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #79869a;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.checkout-input-wrap input,
+.checkout-input-wrap textarea {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    background: #f0f1fc;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    outline: none;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.checkout-input-wrap input {
+    height: 45px;
+}
+
+.checkout-input-wrap textarea {
+    min-height: 86px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.checkout-input-wrap input:focus,
+.checkout-input-wrap textarea:focus {
+    border-color: #9aafe2;
+    background: #fff;
+}
+
+.checkout-textarea-wrap > i {
+    top: 17px;
+    transform: none;
+}
+
+.checkout-error-text {
+    display: block;
+    margin-top: 5px;
+    color: #dc2626;
+    font-size: 10px;
+}
+
+
+/* Ongkir */
+
+.checkout-shipping {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 15px 18px;
+    margin-top: 3px;
+    border-radius: 9px;
+    background: #e9edff;
+}
+
+.checkout-shipping-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.checkout-shipping-main > i {
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.checkout-shipping-main h3 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.checkout-shipping-main p {
+    margin-top: 3px;
+    font-size: 9px;
+    color: #6f7b91;
+    font-style: italic;
+}
+
+.checkout-shipping > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #1760c5;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* Catatan pengiriman */
+
+.checkout-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 17px;
+    background: #f0f2ff;
+    border-radius: 9px;
+}
+
+.checkout-info > i {
+    color: #3474d9;
+    font-size: 16px;
+    flex: none;
+}
+
+.checkout-info p {
+    color: #687386;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* Benefits */
+
+.checkout-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.checkout-benefits > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 14px 12px;
+    background: #fff;
+    border-radius: 9px;
+}
+
+.checkout-benefits > div > i {
+    color: #1760c5;
+    font-size: 18px;
+    flex: none;
+}
+
+.checkout-benefits span {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-benefits strong {
+    font-size: 9px;
+    color: var(--navy);
+}
+
+.checkout-benefits small {
+    color: #788398;
+    font-size: 9px;
+}
+
+
+/* Kolom ringkasan */
+
+.checkout-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.checkout-summary-card {
+    padding: 28px 27px;
+}
+
+.summary-eyebrow {
+    color: #1760c5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.summary-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 23px;
+}
+
+.summary-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.summary-heading > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #667085;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* Produk */
+
+.summary-products {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.summary-product {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 13px;
+    padding: 13px;
+    background: #f0f1fc;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.summary-product-image {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 76px;
+    overflow: hidden;
+    background: #e0e5f1;
+    border-radius: 8px;
+    color: #8c98aa;
+}
+
+.summary-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.summary-product-image > i {
+    font-size: 25px;
+}
+
+.summary-product-image > span {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 3px 5px;
+    color: white;
+    background: rgba(13, 31, 69, .9);
+    border-radius: 4px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.summary-product-info {
+    min-width: 0;
+}
+
+.summary-product-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.summary-product-top h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.summary-product-top > span {
+    flex: none;
+    padding: 3px 6px;
+    background: #e8edff;
+    border-radius: 5px;
+    font-size: 9px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.summary-product-info > p {
+    margin-top: 3px;
+    color: #6f7a8d;
+    font-size: 9.5px;
+    line-height: 1.5;
+}
+
+.summary-product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.summary-product-price small {
+    color: #667085;
+    font-size: 9px;
+}
+
+.summary-product-price strong {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Rincian biaya */
+
+.summary-calculation {
+    padding: 14px 0 7px;
+    margin-top: 15px;
+    border-top: 1px solid #e9ebf4;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    color: #667085;
+    font-size: 11px;
+}
+
+.summary-row > span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.summary-row > span i {
+    font-size: 10px;
+}
+
+.summary-row strong {
+    color: var(--navy);
+    font-size: 11px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.summary-row .free-price {
+    color: #1760c5;
+}
+
+
+/* Total pembayaran */
+
+.summary-grand-total {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    background: #e9edff;
+    border-radius: 9px;
+}
+
+.summary-grand-total > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.summary-grand-total > div > span {
+    color: #4e5c77;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.summary-grand-total small {
+    max-width: 130px;
+    color: #69758c;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.summary-grand-total > strong {
+    color: var(--navy);
+    font-size: clamp(19px, 2vw, 31px);
+    line-height: 1.15;
+    font-weight: 800;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Pembayaran */
+
+.checkout-pay-button {
+    width: 100%;
+    min-height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.checkout-pay-button:hover:not(:disabled) {
+    background: #1a376b;
+    transform: translateY(-1px);
+}
+
+.checkout-pay-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.checkout-payment-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    color: #697386;
+    font-size: 9.5px;
+    line-height: 1.6;
+}
+
+.checkout-payment-note i {
+    color: #1760c5;
+    font-size: 13px;
+    flex: none;
+}
+
+
+/* Midtrans secure */
+
+.checkout-secure {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px 14px;
+    background: #f0f2ff;
+    border-radius: 9px;
+}
+
+.checkout-secure > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.secure-dot {
+    width: 9px;
+    height: 9px;
+    background: #1760c5;
+    border-radius: 50%;
+}
+
+.checkout-secure > div {
+    display: flex;
+    gap: 10px;
+    color: #44516b;
+    font-size: 15px;
+}
+
+
+/* Bantuan */
+
+.checkout-help {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: #f0f2ff;
+    border-radius: 9px;
+}
+
+.checkout-help > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.checkout-help > div > i {
+    font-size: 17px;
+    color: var(--navy);
+}
+
+.checkout-help span {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-help strong {
+    font-size: 10px;
+    color: var(--navy);
+}
+
+.checkout-help small {
+    color: #6c778b;
+    font-size: 9px;
+}
+
+.checkout-chat-button {
+    flex: none;
+    padding: 7px 10px;
+    background: white;
+    border-radius: 7px;
+    color: var(--navy);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+/* Error */
+
+.checkout-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #991b1b;
+    font-size: 11px;
+}
+
+.checkout-error > i {
+    font-size: 16px;
+    flex: none;
+}
+
+.checkout-error ul {
+    padding-left: 18px;
+    margin-top: 4px;
+}
+
+
+/* Responsive tablet */
+
+@media (max-width: 1000px) {
+
+    .checkout-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+        gap: 16px;
+    }
+
+    .checkout-form-card {
+        padding: 22px 20px;
+    }
+
+    .checkout-summary-card {
+        padding: 20px;
+    }
+
+    .checkout-benefits {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Responsive mobile */
+
+@media (max-width: 760px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-progress {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .progress-step {
+        font-size: 9px;
+    }
+
+    .checkout-heading h1 {
+        font-size: 27px;
+    }
+
+    .checkout-right {
+        order: 2;
+    }
+
+    .checkout-left {
+        order: 1;
+    }
+
+    .checkout-benefits {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* Responsive layar kecil */
+
+@media (max-width: 480px) {
+
+    .checkout-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .checkout-form-card,
+    .checkout-summary-card {
+        padding: 16px;
+    }
+
+    .checkout-card-heading h2 {
+        font-size: 16px;
+    }
+
+    .checkout-label-row {
+        align-items: flex-start;
+    }
+
+    .checkout-label-row small {
+        max-width: 125px;
+    }
+
+    .checkout-shipping-main h3 {
+        font-size: 14px;
+    }
+
+    .checkout-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-heading h2 {
+        font-size: 19px;
+    }
+
+    .summary-grand-total > strong {
+        font-size: 20px;
+    }
+
+}

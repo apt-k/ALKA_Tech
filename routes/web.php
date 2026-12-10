@@ -8,36 +8,58 @@ use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\KeranjangController;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\KustomisasiController;
+use App\Http\Controllers\PengajuanPemesananController;
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/katalog/{id}', [KatalogController::class, 'show'])->whereNumber('id')->name('katalog.show');
 
-// ---------- Login pelanggan ----------
+// Login pelanggan
 Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
 Route::get('/auth/google', [CustomerAuthController::class, 'redirectToGoogle'])->name('google.redirect');
 Route::get('/auth/google/callback', [CustomerAuthController::class, 'handleGoogleCallback'])->name('google.callback');
 Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth:customer')->group(function () {
-    Route::get('/keranjang', function () {
-        return 'Halaman keranjang (belum dibuat)';
-    })->name('keranjang.index');
-
+    // Keranjang
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
     Route::post('/keranjang', [KeranjangController::class, 'store'])->name('keranjang.store');
+    Route::patch('/keranjang/{id}', [KeranjangController::class, 'update'])->whereNumber('id')->name('keranjang.update');
+    Route::delete('/keranjang/{id}', [KeranjangController::class, 'destroy'])->whereNumber('id')->name('keranjang.destroy');
 
-    Route::get('/kustomisasi/{id}', function ($id) {
-        return "Halaman kustomisasi produk #{$id} (belum dibuat)";
-    })->whereNumber('id')->name('kustomisasi.create');
+    // ---------- Kustomisasi Produk ----------
+Route::get(
+    '/kustomisasi/{id}',
+    [KustomisasiController::class, 'create']
+)->whereNumber('id')->name('kustomisasi.create');
+
+Route::post(
+    '/kustomisasi/{id}',
+    [KustomisasiController::class, 'store']
+)->whereNumber('id')->name('kustomisasi.store');
+
+// ---------- Pengajuan Pemesanan ----------
+Route::get(
+    '/pengajuan-pemesanan',
+    [PengajuanPemesananController::class, 'index']
+)->name('pengajuan.index');
+
+Route::post(
+    '/pengajuan-pemesanan',
+    [PengajuanPemesananController::class, 'store']
+)->name('pengajuan.store');
 
     Route::get('/riwayat-pesanan', function () {
         return 'Halaman riwayat pesanan (belum dibuat)';
     })->name('riwayat.index');
 });
+
+// ---------- Notifikasi Midtrans ----------
+Route::post(
+    '/midtrans/notification',
+    [PengajuanPemesananController::class, 'notification']
+)->name('midtrans.notification');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -50,4 +72,3 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });
-
