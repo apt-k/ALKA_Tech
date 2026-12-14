@@ -12,24 +12,42 @@ class Produk extends Model
     protected $table = 'produk';
     protected $primaryKey = 'id_produk';
     protected $fillable = [
-        'id_kategori',
-        'id_admin',
-        'nama_produk',
-        'harga',
-        'deskripsi',
-        'ukuran',
-        'bahan',
-        'model',
-        'warna',
-        'foto',
+        'id_kategori','id_admin','nama_produk','harga','deskripsi',
+        'ukuran','bahan','model','warna','foto',
     ];
 
-    protected function casts(): array
+     public static function ambilProduk()
     {
-        return [
-            'harga' => 'decimal:2',
-        ];
+        return self::with('kategori')->orderByDesc('id_produk')->paginate(12);
     }
+
+    public static function cariProduk($nama_produk)
+    {
+        return self::with('kategori')
+            ->where('nama_produk', 'like', '%' . $nama_produk . '%')
+            ->orderByDesc('id_produk')
+            ->paginate(12)
+            ->withQueryString();
+    }
+
+    public static function ambilProdukByKategori($id_kategori)
+    {
+        return self::with('kategori')
+            ->where('id_kategori', $id_kategori)
+            ->orderByDesc('id_produk')
+            ->paginate(12);
+    }
+
+    public static function ambilDetailProduk($id_produk)
+    {
+        return self::with('kategori')->find($id_produk);
+    }
+
+    public function kategori(): BelongsTo { return $this->belongsTo(Kategori::class, 'id_kategori', 'id_kategori'); }
+    public function admin(): BelongsTo { return $this->belongsTo(Admin::class, 'id_admin', 'id_admin'); }
+    public function keranjang(): HasMany { return $this->hasMany(Keranjang::class, 'id_produk', 'id_produk'); }
+    public function kustomisasi(): HasMany { return $this->hasMany(Kustomisasi::class, 'id_produk', 'id_produk'); }
+    public function detailPesanan(): HasMany { return $this->hasMany(DetailPesanan::class, 'id_produk', 'id_produk'); }
 
     public function getFotoUrlAttribute(): ?string
     {
@@ -38,25 +56,5 @@ class Produk extends Model
         }
 
         return Str::startsWith($this->foto, ['http://', 'https://']) ? $this->foto : asset($this->foto);
-    }
-    public function kategori(): BelongsTo
-    {
-        return $this->belongsTo(Kategori::class, 'id_kategori', 'id_kategori');
-    }
-    public function admin(): BelongsTo
-    {
-        return $this->belongsTo(Admin::class, 'id_admin', 'id_admin');
-    }
-    public function keranjang(): HasMany
-    {
-        return $this->hasMany(Keranjang::class, 'id_produk', 'id_produk');
-    }
-    public function kustomisasi(): HasMany
-    {
-        return $this->hasMany(Kustomisasi::class, 'id_produk', 'id_produk');
-    }
-    public function detailPesanan(): HasMany
-    {
-        return $this->hasMany(DetailPesanan::class, 'id_produk', 'id_produk');
     }
 }

@@ -17,7 +17,8 @@
         </div>
 
         <h1>Masuk ke ALKA Tech</h1>
-        <p class="auth-sub">Gunakan akun Google untuk melanjutkan pesanan, menyimpan kustomisasi, dan melihat riwayat Anda.</p>
+        <p class="auth-sub">Gunakan akun Google untuk melanjutkan pesanan, menyimpan kustomisasi, 
+            dan melihat riwayat Anda.</p>
 
         @if (session('error'))
             <div class="auth-alert"><i class="bi bi-exclamation-circle"></i> {{ session('error') }}</div>
@@ -40,7 +41,8 @@
             </a>
         @endif
 
-        <a href="{{ route('katalog.index') }}" class="back"><i class="bi bi-arrow-left"></i> Kembali ke katalog</a>
+        <a href="{{ route('katalog.index') }}" class="back"><i class="bi bi-arrow-left">
+            </i> Kembali ke katalog</a>
 
         <p class="auth-foot">Katalog, detail produk, dan tentang usaha tetap dapat diakses tanpa login.</p>
     </div>

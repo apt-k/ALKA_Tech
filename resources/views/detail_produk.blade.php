@@ -1,29 +1,31 @@
 @extends('layouts.app')
-@section('title', $produk->nama_produk)
+@section('title', isset($product) ? $product->nama_produk : 'Produk tidak tersedia')
 
 @section('content')
+@if (isset($product))
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
-    $kode = 'ALK-' . str_pad($produk->id_produk, 4, '0', STR_PAD_LEFT);
-    $warna = collect(preg_split('/\s*[,\/;]\s*/', (string) $produk->warna))->filter()->values();
+    $kode = 'ALK-' . str_pad($product->id_produk, 4, '0', STR_PAD_LEFT);
+    $warna = collect(preg_split('/\s*[,\/;]\s*/', (string) $product->warna))->filter()->values();
 @endphp
 
 <div class="wrap">
     <div class="d-top">
         <div class="crumbs">
             <a href="{{ route('katalog.index') }}"><i class="bi bi-arrow-left"></i> Katalog Produk</a> /
-            <a href="{{ route('katalog.index', ['kategori' => $produk->id_kategori]) }}">{{ $produk->kategori->nama_kategori ?? 'Produk' }}</a> /
+            <a href="{{ route('katalog.kategori', $product->id_kategori) }}">{{ $product->kategori->nama_kategori ?? 'Produk' }}</a> /
             <b>Detail Produk</b>
         </div>
-        <span class="pill-info"><i class="dot"></i> Unit Standar Siap Produksi (7–10 Hari Kerja)</span>
+        <span class="pill-info"><i class="dot"></i> Unit Standar Siap Produksi (7-10 Hari Kerja)</span>
     </div>
 
+    
     <div class="detail">
         <div>
             <div class="photo">
-                @if ($produk->foto_url)
-                    <img src="{{ $produk->foto_url }}" alt="{{ $produk->nama_produk }}">
-                    <a href="{{ $produk->foto_url }}" target="_blank" rel="noopener" class="fs-btn" title="Lihat ukuran penuh">
+                @if ($product->foto_url)
+                    <img src="{{ $product->foto_url }}" alt="{{ $product->nama_produk }}">
+                    <a href="{{ $product->foto_url }}" target="_blank" rel="noopener" class="fs-btn" title="Lihat ukuran penuh">
                         <i class="bi bi-arrows-fullscreen"></i>
                     </a>
                 @else
@@ -46,23 +48,23 @@
         </div>
 
         <div>
-            <div class="eyebrow-b">{{ $produk->kategori->nama_kategori ?? 'Produk ALKA' }}</div>
-            <h1 class="title">{{ $produk->nama_produk }}</h1>
-            @if ($produk->deskripsi)
-                <div class="lead">{!! nl2br(e($produk->deskripsi)) !!}</div>
+            <div class="eyebrow-b">{{ $product->kategori->nama_kategori ?? 'Produk ALKA' }}</div>
+            <h1 class="title">{{ $product->nama_produk }}</h1>
+            @if ($product->deskripsi)
+                <div class="lead">{!! nl2br(e($product->deskripsi)) !!}</div>
             @endif
 
             <div class="box price-box">
                 <div class="label-s">Harga Unit Standar</div>
-                <div class="price-big">{{ $rp($produk->harga) }} <small>/ unit</small></div>
+                <div class="price-big">{{ $rp($product->harga) }} <small>/ unit</small></div>
                 <div class="stock"><i class="dot g"></i> Tersedia bahan baku standar di workshop</div>
             </div>
 
             <div class="box spec-box">
                 <div class="spec-head"><span>Spesifikasi Unit</span><span>Standar Fabrikasi</span></div>
-                @if ($produk->ukuran)<div class="spec-row"><span>Ukuran</span><b>{{ $produk->ukuran }}</b></div>@endif
-                @if ($produk->bahan)<div class="spec-row"><span>Bahan</span><b>{{ $produk->bahan }}</b></div>@endif
-                @if ($produk->model)<div class="spec-row"><span>Model</span><b>{{ $produk->model }}</b></div>@endif
+                @if ($product->ukuran)<div class="spec-row"><span>Ukuran</span><b>{{ $product->ukuran }}</b></div>@endif
+                @if ($product->bahan)<div class="spec-row"><span>Bahan</span><b>{{ $product->bahan }}</b></div>@endif
+                @if ($product->model)<div class="spec-row"><span>Model</span><b>{{ $product->model }}</b></div>@endif
                 @if ($warna->isNotEmpty())
                     <div class="spec-row">
                         <span>Warna</span>
@@ -71,14 +73,14 @@
                         </div>
                     </div>
                 @endif
-                @if (! $produk->ukuran && ! $produk->bahan && ! $produk->model && $warna->isEmpty())
+                @if (! $product->ukuran && ! $product->bahan && ! $product->model && $warna->isEmpty())
                     <div class="spec-row"><span>Spesifikasi</span><b>Belum diisi</b></div>
                 @endif
             </div>
 
             <form method="POST" action="{{ route('keranjang.store') }}">
                 @csrf
-                <input type="hidden" name="id_produk" value="{{ $produk->id_produk }}">
+                <input type="hidden" name="id_produk" value="{{ $product->id_produk }}">
 
                 <div class="box qty-box">
                     <div>
@@ -95,7 +97,7 @@
 
                 <div class="cta-row">
                     <button type="submit" class="btn btn-soft btn-lg"><i class="bi bi-bag"></i> Masukkan Keranjang</button>
-                    <a href="{{ route('kustomisasi.create', $produk->id_produk) }}" class="btn btn-navy btn-lg"><i class="bi bi-sliders"></i> Kustomisasi</a>
+                    <a href="{{ route('kustomisasi.create', $product->id_produk) }}" class="btn btn-navy btn-lg"><i class="bi bi-sliders"></i> Kustomisasi</a>
                 </div>
             </form>
 
@@ -144,7 +146,6 @@
         </div>
     </div>
 </section>
-@endsection
 
 @push('scripts')
 <script>
@@ -155,3 +156,14 @@
     jumlah.addEventListener('change', () => { jumlah.value = batas(+jumlah.value); });
 </script>
 @endpush
+@else
+    <div class="wrap">
+        <div class="empty">
+            <i class="bi bi-box-seam"></i>
+            <h3>{{ ucfirst($pesan_error) }}</h3>
+            <p>Produk yang Anda cari tidak ada atau sudah dihapus dari katalog.</p>
+            <a href="{{ route('katalog.index') }}" class="btn btn-primary">Kembali ke Katalog</a>
+        </div>
+    </div>
+@endif
+@endsection

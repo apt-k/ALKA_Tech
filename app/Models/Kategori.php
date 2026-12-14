@@ -13,8 +13,13 @@ class Kategori extends Model
         'nama_kategori',
     ];
 
-    public function produk(): HasMany
+    public static function ambilKategori()
     {
-        return $this->hasMany(Produk::class, 'id_kategori', 'id_kategori');
+        return self::orderBy(
+            'nama_kategori')->get();
     }
+
+    public function produk(): HasMany { 
+        return $this->hasMany(Produk::class, 
+        'id_kategori', 'id_kategori'); }
 }
