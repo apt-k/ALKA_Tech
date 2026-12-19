@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 09, 2026 at 05:44 AM
+-- Generation Time: Dec 19, 2026 at 05:31 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.28
 
@@ -108,6 +108,14 @@ CREATE TABLE `detail_pesanan` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `detail_pesanan`
+--
+
+INSERT INTO `detail_pesanan` (`id_detail`, `id_pesanan`, `id_produk`, `jumlah`, `harga_satuan`, `created_at`, `updated_at`) VALUES
+(1, 1, 2, 1, '400000.00', '2026-12-09 21:26:49', '2026-12-09 21:26:49'),
+(2, 2, 2, 1, '400000.00', '2026-12-18 19:46:51', '2026-12-18 19:46:51');
+
 -- --------------------------------------------------------
 
 --
@@ -205,7 +213,7 @@ CREATE TABLE `keranjang` (
 --
 
 INSERT INTO `keranjang` (`id_keranjang`, `id_customer`, `id_produk`, `jumlah`, `created_at`, `updated_at`) VALUES
-(1, 1, 2, 1, '2026-12-08 02:30:26', '2026-12-08 02:30:26');
+(2, 1, 3, 1, '2026-12-18 22:18:56', '2026-12-18 22:18:56');
 
 -- --------------------------------------------------------
 
@@ -224,6 +232,13 @@ CREATE TABLE `kustomisasi` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `kustomisasi`
+--
+
+INSERT INTO `kustomisasi` (`id_kustomisasi`, `id_customer`, `id_produk`, `ukuran`, `model`, `warna`, `keterangan`, `created_at`, `updated_at`) VALUES
+(1, 1, 2, '150 x 50 x 200 cm', 'Pintu Geser', 'Silver', NULL, '2026-12-15 05:09:04', '2026-12-15 05:09:04');
 
 -- --------------------------------------------------------
 
@@ -255,7 +270,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (11, '2026_12_06_042623_create_pesanan_table', 1),
 (12, '2026_12_06_042624_create_detail_pesanan_table', 1),
 (13, '2026_12_06_042625_create_penawaran_table', 1),
-(14, '2026_12_06_042627_create_transaksi_table', 1);
+(14, '2026_12_06_042627_create_transaksi_table', 1),
+(15, '2026_12_15_123622_tambah_dikirim_dan_ongkir_pada_pesanan', 2);
 
 -- --------------------------------------------------------
 
@@ -288,6 +304,13 @@ CREATE TABLE `penawaran` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `penawaran`
+--
+
+INSERT INTO `penawaran` (`id_penawaran`, `id_pesanan`, `harga_final`, `harga_tawar`, `estimasi_pengerjaan`, `catatan`, `status_penawaran`, `tanggal_penawaran`, `created_at`, `updated_at`) VALUES
+(1, 2, '550000.00', '400000.00', '10 hari', 'harga belum termasuk ongkir', 'Disetujui', '2026-12-18 05:28:42', '2026-12-17 22:28:42', '2026-12-18 19:46:51');
+
 -- --------------------------------------------------------
 
 --
@@ -301,14 +324,23 @@ CREATE TABLE `pesanan` (
   `id_admin` bigint UNSIGNED DEFAULT NULL,
   `tanggal_pesanan` datetime NOT NULL,
   `jenis_pesanan` enum('Standar','Kustom') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status_pesanan` enum('Menunggu Penawaran','Penawaran Dikirim','Negosiasi','Menunggu Pembayaran','Sudah Dibayar','Diproses','Dikerjakan','Selesai','Dibatalkan') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status_pesanan` enum('Menunggu Penawaran','Penawaran Dikirim','Negosiasi','Menunggu Pembayaran','Sudah Dibayar','Diproses','Dikerjakan','Dikirim','Selesai','Dibatalkan') COLLATE utf8mb4_unicode_ci NOT NULL,
   `total_harga` decimal(12,2) DEFAULT NULL,
+  `ongkir` decimal(12,2) NOT NULL DEFAULT '0.00',
   `nama_penerima` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `no_hp` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   `alamat` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pesanan`
+--
+
+INSERT INTO `pesanan` (`id_pesanan`, `id_customer`, `id_kustomisasi`, `id_admin`, `tanggal_pesanan`, `jenis_pesanan`, `status_pesanan`, `total_harga`, `ongkir`, `nama_penerima`, `no_hp`, `alamat`, `created_at`, `updated_at`) VALUES
+(1, 1, NULL, NULL, '2026-12-10 04:26:49', 'Standar', 'Menunggu Pembayaran', '430000.00', '0.00', 'Rahma Apta Karisa', '085334665799', 'JL Ki Mangunsarkoro VI/3, Tulungagung', '2026-12-09 21:26:49', '2026-12-09 21:26:49'),
+(2, 1, 1, 1, '2026-12-15 12:09:04', 'Kustom', 'Menunggu Pembayaran', '400000.00', '0.00', 'Rahma Apta Karisa', '085334665799', 'I G Ngurah Rai Gg Sayang No.08, Bago', '2026-12-15 05:09:04', '2026-12-18 19:46:51');
 
 -- --------------------------------------------------------
 
@@ -361,8 +393,15 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('DkxWTEwhMOjzTH2mpxKANhSfYcDWna2q7SqAmnNr', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiUUxocTk5ZnE0YURyZE9ITU9KeVpSMFAzcmZsOElCZHhoWjEzRzBCOCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hdXRoL2dvb2dsZSI7czo1OiJyb3V0ZSI7czoxNToiZ29vZ2xlLnJlZGlyZWN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czozMToiaHR0cDovLzEyNy4wLjAuMTo4MDAwL2tlcmFuamFuZyI7fXM6NToic3RhdGUiO3M6NDA6ImI1bFU4VTJ6ejl0MXAxV0w3bXprdEw2WUlWYTN0Vm40aVhPV0pZcjciO30=', 1796722038),
-('gIAzCWVyOXXNhqdMN2zHCVbUtOVB4Bg5Y7Tsiv7E', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiZGdoUTN2R2VvMm45SkQ4djB0UDk0NHQ0UklVYnRvZ1N5TVVpb1NoaiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJuZXciO2E6MDp7fXM6Mzoib2xkIjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjk6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9rYXRhbG9nIjtzOjU6InJvdXRlIjtzOjEzOiJrYXRhbG9nLmluZGV4Ijt9fQ==', 1796722253);
+('26j0XzDfjv76Y1nbWEuUU5CJJve0kV9RmKMwxQK2', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiU2pxU0hmQjhXQWpJNGl0U2trZUJrRjdvaWFQTjE1Tk9INVdjbmlkaiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJuZXciO2E6MDp7fXM6Mzoib2xkIjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9yaXdheWF0LXBlc2FuYW4iO3M6NToicm91dGUiO3M6MTM6InJpd2F5YXQuaW5kZXgiO31zOjU1OiJsb2dpbl9jdXN0b21lcl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1797519524),
+('DbwvBsd9kPWyNqFqpCcVCmBOPKoOmLXxLpLIgko5', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiRWZEUndvTno2YUcyYTZtVkFBUm9CRTNtUzlSeWpqc3l5Vk5TT2R3WCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDE6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9wZW5nYWp1YW4tcGVtZXNhbmFuIjtzOjU6InJvdXRlIjtzOjE1OiJwZW5nYWp1YW4uaW5kZXgiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjM6InVybCI7YTowOnt9czo1NToibG9naW5fY3VzdG9tZXJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1797657699),
+('EgLhfqEbfXXqA13Sv5bvRi6iU1hPw1v14ZRQ1eoI', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiVDFtZlBJRzVSUVFmTVF5bFpPMUlENUdJUGZRZ2NtakN2VU96ZUhhcSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hdXRoL2dvb2dsZSI7czo1OiJyb3V0ZSI7czoxNToiZ29vZ2xlLnJlZGlyZWN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1OiJzdGF0ZSI7czo0MDoiVkQwa2NNQ3BocVpZN1dTVG5PbjN6VTZoWndOTEtWcDYyQklZa2tvdyI7fQ==', 1797517998),
+('ihvugb5ztstF3BrePCLvT69UAGk4IXRORL3P9aFy', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiOEFjSm9wOXphN3NXdFg3a3hVU3ZpNEFJMEU5UjFtU1hKVnJxTHJhdSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJuZXciO2E6MDp7fXM6Mzoib2xkIjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzk6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9yaXdheWF0LXBlc2FuYW4vMiI7czo1OiJyb3V0ZSI7czoxNDoicml3YXlhdC5kZXRhaWwiO31zOjU1OiJsb2dpbl9jdXN0b21lcl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1797571759),
+('nxcx7iXxsfBKjiJBQPPZcelAHFhVSHhf1cEdARWU', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiS1FGenpCTmRzNlhvb3hsYWt5bE5ITE0zUEVKUEpiNk5IREJIRndEYyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hdXRoL2dvb2dsZSI7czo1OiJyb3V0ZSI7czoxNToiZ29vZ2xlLnJlZGlyZWN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1OiJzdGF0ZSI7czo0MDoiME9CMlhRTnRIRG5UYzlEbU8zRDJaMUFHV2ZNOGh3OWxsSXlhak5FciI7fQ==', 1797517967),
+('oa5Y1knb2fpoMTY8VvIphlJoZZlZ3vwKtmLDrRDk', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiN21OVnBFMDMwZEh2bHk3NElxMDY3bXljNVF1eXBqQTd6WmNBM1hMbSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi9wZXNhbmFuIjtzOjU6InJvdXRlIjtzOjE5OiJhZG1pbi5wZXNhbmFuLmluZGV4Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MDp7fXM6NTI6ImxvZ2luX2FkbWluXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE5OiJwYXNzd29yZF9oYXNoX2FkbWluIjtzOjY0OiI1ODAwOWFkMDNhZGNjY2Q0YjJkYzVkYjU5YjNlZWQwYzA4M2YzNDVmM2UwY2MwMTc0MWYxNGEyODIwMWU5MjJhIjt9', 1797571723),
+('r2xT0yGF9rR2VrLaSeTapgt0jXJ2K0yXS7a2wHZd', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZnFyMnVMZ0dNQll1d3hLYVVpNTF4dnlPaEdURTN3OFoyRktyMUF1SCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hdXRoL2dvb2dsZSI7czo1OiJyb3V0ZSI7czoxNToiZ29vZ2xlLnJlZGlyZWN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czozNzoiaHR0cDovLzEyNy4wLjAuMTo4MDAwL3Jpd2F5YXQtcGVzYW5hbiI7fXM6NToic3RhdGUiO3M6NDA6InhuTzZLbUt0Q3VET0lDa3JWUnZONHM5WUVzNzJseWNpV2Rtb2UwbXEiO30=', 1797571735),
+('WzwpnnFfBtbFVw4nnJcEVJC1QYYd8Th7t4f9iyEy', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiTnA0Tm1lZzY5VldqZ1F1RkgzOGFyclg0ck9uVURGeDVqaGZMSkx1TCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjI5OiJodHRwOi8vbG9jYWxob3N0OjgwMDAva2F0YWxvZyI7czo1OiJyb3V0ZSI7czoxMzoia2F0YWxvZy5pbmRleCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTU6ImxvZ2luX2N1c3RvbWVyXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1797648849),
+('Y6nHgWcEe9jTWr6yi03D8YO4pOxRkV68PosuAqKg', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiS1JsaktqTU1rU1VoOFRrSlhGU1IxS0Z2YUQ0bjhhRGxsNFYzSk8xaSI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjM1OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYWRtaW4vcGVzYW5hbiI7czo1OiJyb3V0ZSI7czoxOToiYWRtaW4ucGVzYW5hbi5pbmRleCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTI6ImxvZ2luX2FkbWluXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE5OiJwYXNzd29yZF9oYXNoX2FkbWluIjtzOjY0OiI1ODAwOWFkMDNhZGNjY2Q0YjJkYzVkYjU5YjNlZWQwYzA4M2YzNDVmM2UwY2MwMTc0MWYxNGEyODIwMWU5MjJhIjt9', 1797648411);
 
 -- --------------------------------------------------------
 
@@ -401,6 +440,18 @@ CREATE TABLE `transaksi` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `transaksi`
+--
+
+INSERT INTO `transaksi` (`id_transaksi`, `id_pesanan`, `order_id_midtrans`, `metode_pembayaran`, `jumlah_bayar`, `status_pembayaran`, `tanggal_transaksi`, `created_at`, `updated_at`) VALUES
+(1, 1, 'ALKA-20261210042649-1', NULL, '430000.00', 'pending', '2026-12-10 04:26:50', '2026-12-09 21:26:50', '2026-12-09 21:26:50'),
+(2, 1, 'ALKA-1-1797518927', NULL, '430000.00', 'pending', '2026-12-17 14:48:48', '2026-12-17 07:48:48', '2026-12-17 07:48:48'),
+(3, 1, 'ALKA-1-1797519107', NULL, '430000.00', 'pending', '2026-12-17 14:51:48', '2026-12-17 07:51:48', '2026-12-17 07:51:48'),
+(4, 1, 'ALKA-1-1797519524', NULL, '430000.00', 'pending', '2026-12-17 14:58:44', '2026-12-17 07:58:44', '2026-12-17 07:58:44'),
+(5, 2, 'ALKA-2-1797648424', NULL, '400000.00', 'pending', '2026-12-19 02:47:06', '2026-12-18 19:47:06', '2026-12-18 19:47:06'),
+(6, 2, 'ALKA-2-1797648512', NULL, '400000.00', 'pending', '2026-12-19 02:48:33', '2026-12-18 19:48:33', '2026-12-18 19:48:33');
 
 -- --------------------------------------------------------
 
@@ -592,7 +643,7 @@ ALTER TABLE `customer`
 -- AUTO_INCREMENT for table `detail_pesanan`
 --
 ALTER TABLE `detail_pesanan`
-  MODIFY `id_detail` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detail` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -616,31 +667,31 @@ ALTER TABLE `kategori`
 -- AUTO_INCREMENT for table `keranjang`
 --
 ALTER TABLE `keranjang`
-  MODIFY `id_keranjang` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_keranjang` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `kustomisasi`
 --
 ALTER TABLE `kustomisasi`
-  MODIFY `id_kustomisasi` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_kustomisasi` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `penawaran`
 --
 ALTER TABLE `penawaran`
-  MODIFY `id_penawaran` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_penawaran` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pesanan`
 --
 ALTER TABLE `pesanan`
-  MODIFY `id_pesanan` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pesanan` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `produk`
@@ -658,7 +709,7 @@ ALTER TABLE `tentang_usaha`
 -- AUTO_INCREMENT for table `transaksi`
 --
 ALTER TABLE `transaksi`
-  MODIFY `id_transaksi` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_transaksi` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `users`
