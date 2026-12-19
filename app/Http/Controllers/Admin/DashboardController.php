@@ -24,7 +24,7 @@ class DashboardController extends Controller
         $pendapatan = Transaksi::whereIn('status_pembayaran', self::LUNAS)->sum('jumlah_bayar');
         $pendapatanBulanIni = $this->pendapatanBulan($sekarang);
 
-        $dalamProses = Pesanan::whereIn('status_pesanan', ['Menunggu Pembayaran', 'Sudah Dibayar', 'Diproses', 'Dikerjakan'])->count();
+        $dalamProses = Pesanan::whereIn('status_pesanan', ['Menunggu Pembayaran', 'Sudah Dibayar', 'Diproses', 'Dikerjakan', 'Dikirim'])->count();
         $lunas = Transaksi::whereIn('status_pembayaran', self::LUNAS)->count();
 
         $stat = [
@@ -50,8 +50,9 @@ class DashboardController extends Controller
         // Distribusi status
         $distribusi = [
             ['label' => 'Pesanan Selesai', 'warna' => '#16a34a', 'jumlah' => Pesanan::where('status_pesanan', 'Selesai')->count()],
-            ['label' => 'Sedang Diproses', 'warna' => '#2563eb', 'jumlah' => Pesanan::whereIn('status_pesanan', ['Sudah Dibayar', 'Diproses', 'Dikerjakan'])->count()],
+            ['label' => 'Sedang Diproses', 'warna' => '#2563eb', 'jumlah' => Pesanan::whereIn('status_pesanan', ['Sudah Dibayar', 'Diproses', 'Dikerjakan', 'Dikirim'])->count()],
             ['label' => 'Menunggu Penawaran / Pembayaran', 'warna' => '#d97706', 'jumlah' => Pesanan::whereIn('status_pesanan', ['Menunggu Penawaran', 'Penawaran Dikirim', 'Negosiasi', 'Menunggu Pembayaran'])->count()],
+            ['label' => 'Dibatalkan', 'warna' => '#dc2626', 'jumlah' => Pesanan::where('status_pesanan', 'Dibatalkan')->count()],
         ];
         $total = array_sum(array_column($distribusi, 'jumlah'));
         $stops = [];

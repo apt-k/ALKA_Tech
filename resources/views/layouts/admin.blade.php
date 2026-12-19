@@ -17,7 +17,7 @@
         ['Pengelolaan Katalog', 'bi-box-seam', 'admin.produk.index', 'admin.produk.*'],
         ['Kategori Produk', 'bi-tags', 'admin.kategori.index', 'admin.kategori.*'],
         ['Data Pelanggan', 'bi-people', null, null],
-        ['Pengelolaan Pesanan', 'bi-clipboard-check', null, null],
+        ['Pengelolaan Pesanan', 'bi-clipboard-check', 'admin.pesanan.index', 'admin.pesanan.*'],
         ['Pengelolaan Transaksi', 'bi-cash-stack', null, null],
         ['Laporan Keuangan', 'bi-graph-up-arrow', null, null],
         ['Profil Admin', 'bi-person-gear', null, null],

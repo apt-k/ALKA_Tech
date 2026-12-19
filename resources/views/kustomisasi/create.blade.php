@@ -501,7 +501,7 @@
                             </button>
 
                             <a
-                                href="{{ route('katalog.show', $produk->id_produk) }}"
+                                href="{{ route('katalog.index', $produk->id_produk) }}"
                                 class="custom-cancel-button"
                             >
                                 Batal

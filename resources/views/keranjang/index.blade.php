@@ -64,7 +64,7 @@
                             @endphp
 
                             <article class="cart-item">
-                                <a href="{{ route('katalog.show', $produk->id_produk) }}" class="cart-product-image" aria-label="Lihat {{ $produk->nama_produk }}">
+                                <a href="{{ route('katalog.index', $produk->id_produk) }}" class="cart-product-image" aria-label="Lihat {{ $produk->nama_produk }}">
                                     @if ($produk->foto_url)
                                         <img src="{{ $produk->foto_url }}" alt="{{ $produk->nama_produk }}">
                                     @else
@@ -76,7 +76,7 @@
                                 <div class="cart-product-info">
                                     <span class="cart-product-category">{{ $produk->kategori->nama_kategori ?? 'Produk ALKA' }}</span>
                                     <h3>
-                                        <a href="{{ route('katalog.show', $produk->id_produk) }}">{{ $produk->nama_produk }}</a>
+                                        <a href="{{ route('katalog.index', $produk->id_produk) }}">{{ $produk->nama_produk }}</a>
                                     </h3>
                                     <p>{{ $spesifikasi !== '' ? $spesifikasi : 'Spesifikasi produk dapat dikonfirmasi kepada tim ALKA Tech.' }}</p>
                                 </div>

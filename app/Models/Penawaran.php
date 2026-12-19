@@ -32,4 +32,12 @@ class Penawaran extends Model
     {
         return $this->belongsTo(Pesanan::class, 'id_pesanan', 'id_pesanan');
     }
+
+    // Harga yang disepakati: harga tawar pelanggan bila disetujui admin, selain itu harga final admin
+    public function hargaSepakat(): float
+    {
+        return $this->status_penawaran === 'Disetujui' && $this->harga_tawar !== null
+            ? (float) $this->harga_tawar
+            : (float) $this->harga_final;
+    }
 }

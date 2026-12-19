@@ -38,7 +38,7 @@
                 <span>Total Pembayaran</span>
 
                 <strong>
-                    Rp {{ number_format((float) $pesanan->total_harga, 0, ',', '.') }}
+                    Rp {{ number_format((float) $pesanan->total_harga + (float) $pesanan->ongkir, 0, ',', '.') }}
                 </strong>
             </div>
 
@@ -222,45 +222,50 @@ document.addEventListener('DOMContentLoaded', function () {
     const message = document.getElementById('midtransMessage');
 
     const snapToken = @json($snapToken);
+    const sinkronUrl = @json(route('pembayaran.sinkron', $pesanan->id_pesanan));
+    const riwayatUrl = @json(route('riwayat.index'));
+
+    async function sinkronLaluPindah() {
+        try {
+            await fetch(sinkronUrl, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                }
+            });
+        } catch (e) {}
+
+        window.location.href = riwayatUrl;
+    }
 
     function bukaPembayaran() {
 
         if (!window.snap) {
-
             message.textContent =
                 'Midtrans belum berhasil dimuat. Periksa koneksi internet dan konfigurasi Client Key.';
-
             return;
         }
 
         window.snap.pay(snapToken, {
 
-            onSuccess: function (result) {
-
-                message.textContent =
-                    'Pembayaran berhasil diproses. Menunggu konfirmasi status dari Midtrans.';
-
+            onSuccess: function () {
+                message.textContent = 'Pembayaran berhasil. Memperbarui status pesanan...';
+                sinkronLaluPindah();
             },
 
-            onPending: function (result) {
-
-                message.textContent =
-                    'Pembayaran masih menunggu penyelesaian. Silakan selesaikan sesuai instruksi Midtrans.';
-
+            onPending: function () {
+                message.textContent = 'Pembayaran menunggu penyelesaian. Mengalihkan ke riwayat pesanan...';
+                sinkronLaluPindah();
             },
 
-            onError: function (result) {
-
-                message.textContent =
-                    'Pembayaran mengalami kendala. Silakan coba kembali.';
-
+            onError: function () {
+                message.textContent = 'Pembayaran mengalami kendala. Silakan coba kembali.';
             },
 
             onClose: function () {
-
                 message.textContent =
                     'Popup pembayaran ditutup. Kamu masih bisa membuka pembayaran kembali.';
-
             }
 
         });

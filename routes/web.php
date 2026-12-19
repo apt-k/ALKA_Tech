@@ -5,12 +5,15 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProdukController as AdminProdukController;
 use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\KatalogProdukController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KustomisasiController;
 use App\Http\Controllers\PengajuanPemesananController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\RiwayatPesananController;
+use App\Http\Controllers\PenawaranController;
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogProdukController::class, 'tampilKatalog'])->name('katalog.index');
@@ -45,9 +48,25 @@ Route::middleware('auth:customer')->group(function () {
     Route::post('/pengajuan-pemesanan', [PengajuanPemesananController::class, 'store'])->name('pengajuan.store');
 
     // Riwayat Pesanan
-    Route::get('/riwayat-pesanan', function () {
-        return 'Halaman riwayat pesanan (belum dibuat)';
-    })->name('riwayat.index');
+    Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'tampilRiwayat'])->name('riwayat.index');
+    Route::get('/riwayat-pesanan/{id_pesanan}', [RiwayatPesananController::class, 'tampilDetailKustom'])
+    ->whereNumber('id_pesanan')->name('riwayat.detail');
+    Route::get('/riwayat-pesanan/{id_pesanan}/standar', [RiwayatPesananController::class, 'tampilDetailStandar'])
+    ->whereNumber('id_pesanan')->name('riwayat.detail.standar');
+   
+    // Pembayaran Midtrans untuk pesanan yang sudah ada
+    Route::post('/pembayaran/{id_pesanan}', [RiwayatPesananController::class, 'lanjutPembayaran'])
+        ->whereNumber('id_pesanan')->name('pembayaran.lanjut');
+    Route::post('/pembayaran/{id_pesanan}/sinkron', [RiwayatPesananController::class, 'sinkronPembayaran'])
+        ->whereNumber('id_pesanan')->name('pembayaran.sinkron');
+
+    // Tanggapan pelanggan atas penawaran admin
+    Route::post('/riwayat-pesanan/{id_pesanan}/setujui', [PenawaranController::class, 'setujuiPenawaran'])
+        ->whereNumber('id_pesanan')->name('penawaran.setujui');
+    Route::post('/riwayat-pesanan/{id_pesanan}/tolak', [PenawaranController::class, 'tolakPenawaran'])
+        ->whereNumber('id_pesanan')->name('penawaran.tolak');
+    Route::post('/riwayat-pesanan/{id_pesanan}/tawar', [PenawaranController::class, 'tawarPenawaran'])
+        ->whereNumber('id_pesanan')->name('penawaran.tawar');
 });
 
 // ---------- Notifikasi Midtrans ----------
@@ -63,6 +82,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('produk', AdminProdukController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
+        
+        // Pengelolaan Pesanan
+        Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+        Route::get('/pesanan/{id_pesanan}', [PesananController::class, 'show'])->whereNumber('id_pesanan')->name('pesanan.show');
+        Route::post('/pesanan/{id_pesanan}/status', [PesananController::class, 'ubahStatus'])->whereNumber('id_pesanan')->name('pesanan.status');
+        Route::post('/pesanan/{id_pesanan}/penawaran', [PesananController::class, 'kirimPenawaran'])->whereNumber('id_pesanan')->name('pesanan.penawaran');
+        Route::post('/pesanan/{id_pesanan}/tawaran/setujui', [PesananController::class, 'setujuiTawaran'])->whereNumber('id_pesanan')->name('pesanan.tawaran.setujui');
+        Route::post('/pesanan/{id_pesanan}/tawaran/tolak', [PesananController::class, 'tolakTawaran'])->whereNumber('id_pesanan')->name('pesanan.tawaran.tolak');
+        
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

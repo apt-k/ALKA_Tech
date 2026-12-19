@@ -6,7 +6,7 @@
     $badge = [
         'Menunggu Penawaran' => 'b-warn', 'Penawaran Dikirim' => 'b-warn', 'Negosiasi' => 'b-warn',
         'Menunggu Pembayaran' => 'b-warn', 'Sudah Dibayar' => 'b-info', 'Diproses' => 'b-info',
-        'Dikerjakan' => 'b-info', 'Selesai' => 'b-ok', 'Dibatalkan' => 'b-bad',
+        'Dikerjakan' => 'b-info', 'Dikirim' => 'b-info', 'Selesai' => 'b-ok', 'Dibatalkan' => 'b-bad',
     ];
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
 @endphp
@@ -76,7 +76,7 @@
             <h3>Pesanan Terbaru</h3>
             <p class="sub" style="margin:0">Monitoring antrean pesanan instalasi dan fabrikasi</p>
         </div>
-        <a href="#" class="link">Buka Antrean Lengkap <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('admin.pesanan.index') }}" class="link">Buka Antrean Lengkap <i class="bi bi-arrow-right"></i></a>
     </div>
     <div class="tbl-wrap">
         <table class="tbl">
@@ -91,7 +91,7 @@
                         $item = $p->detailPesanan->first()?->produk?->nama_produk ?? $p->kustomisasi?->produk?->nama_produk ?? '-';
                     @endphp
                     <tr>
-                        <td><a href="#" class="link">PSN-{{ str_pad($p->id_pesanan, 3, '0', STR_PAD_LEFT) }}</a></td>
+                        <td><a href="{{ route('admin.pesanan.show', $p->id_pesanan) }}" class="link">{{ $p->nomorPesanan() }}</a></td>
                         <td>
                             <div class="cust">
                                 <span class="ini">{{ $inisial }}</span>
@@ -101,7 +101,7 @@
                         <td>{{ $p->tanggal_pesanan->format('d/m/Y') }}</td>
                         <td>{!! $p->total_harga !== null ? '<strong>' . $rp($p->total_harga) . '</strong>' : '<span style="color:#6b7280">Menunggu Penawaran</span>' !!}</td>
                         <td><span class="badge {{ $badge[$p->status_pesanan] ?? 'b-gray' }}">{{ $p->status_pesanan }}</span></td>
-                        <td style="text-align:right"><a href="#" class="btn btn-white" style="padding:6px 12px;font-size:12px">Lihat Detail <i class="bi bi-eye"></i></a></td>
+                        <td style="text-align:right"><a href="{{ route('admin.pesanan.show', $p->id_pesanan) }}" class="btn btn-white" style="padding:6px 12px;font-size:12px">Lihat Detail <i class="bi bi-eye"></i></a></td>
                     </tr>
                 @empty
                     <tr><td colspan="6" style="text-align:center;color:#6b7280;padding:32px">Belum ada pesanan.</td></tr>
