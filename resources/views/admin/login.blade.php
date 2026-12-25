@@ -38,7 +38,9 @@
     @error('username')
         <div class="alert alert-error">{{ $message }}</div>
     @enderror
-
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
     <button type="submit" class="btn btn-primary btn-block">Login ke Sistem <i class="bi bi-arrow-right"></i></button>
 
     <div class="info-box">
@@ -48,7 +50,7 @@
             Akses terbatas hanya untuk staf, kepala workshop, dan teknisi terdaftar PT ALKA TECH. Sesi kerja diaudit otomatis.
         </div>
     </div>
-    <p class="help">Kendala login atau lupa kredensial? <a href="#">Hubungi SysAdmin IT</a></p>
+    <p class="help">Kendala login atau lupa kredensial? <a href="{{ route('admin.password.request') }}">Reset password di sini</a></p>
 </form>
 <script>
     document.getElementById('toggle').addEventListener('click', function () {

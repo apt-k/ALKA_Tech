@@ -1,0 +1,808 @@
+/* ================================
+   HEADER DAN TAB INFORMASI USAHA
+================================ */
+
+.profil-usaha-page .page-head {
+    margin-bottom: 26px;
+    align-items: center;
+}
+
+.profil-usaha-page .page-head h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+
+.profil-usaha-page .page-head .sub {
+    max-width: 660px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.profil-usaha-page .profil-tabs {
+    align-items: stretch;
+    background: #fff;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+    margin-bottom: 24px;
+}
+
+.profil-usaha-page .profil-tabs a {
+    padding: 15px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: normal;
+    justify-content: flex-start;
+}
+
+.profil-usaha-page .profil-tabs a.on {
+    background: #fff;
+    color: #0752ba;
+    border-bottom: 2px solid #0752ba;
+}
+
+.usaha-active-label {
+    margin-left: 3px;
+    background: #e7edff;
+    color: #174ea6;
+    font-size: 10px;
+    padding: 4px 6px;
+    font-weight: 700;
+}
+
+.usaha-sync {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    gap: 7px;
+    flex: 0 0 27%;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #475569;
+}
+
+/* ================================
+   LAYOUT UTAMA
+================================ */
+
+.usaha-form {
+    --usaha-blue: #0752ba;
+    --usaha-pale: #eef0fc;
+    --usaha-text: #172033;
+    --usaha-muted: #667085;
+    --usaha-border: #edf0f4;
+}
+
+.usaha-form * {
+    box-sizing: border-box;
+}
+
+.usaha-form [hidden] {
+    display: none !important;
+}
+
+.usaha-form .usaha-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 32%) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.usaha-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.usaha-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #edf0f3;
+    border-radius: 5px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
+    overflow: hidden;
+}
+
+.usaha-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--usaha-pale);
+    padding: 17px 15px;
+}
+
+.usaha-card-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--usaha-text);
+}
+
+.usaha-card-header h2 i {
+    color: var(--usaha-blue);
+    margin-right: 6px;
+}
+
+.usaha-card-body {
+    padding: 20px;
+}
+
+/* ================================
+   LOGO DAN FOTO WORKSHOP
+================================ */
+
+.usaha-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.usaha-label-row strong {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    line-height: 1.5;
+    color: var(--usaha-text);
+}
+
+.usaha-label-row small {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.usaha-logo {
+    min-height: 160px;
+    padding: 30px 20px;
+    background: #eef0fc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.usaha-logo img {
+    display: block;
+    width: 145px;
+    height: 100px;
+    max-width: 100%;
+    background: #fff;
+    object-fit: contain;
+}
+
+.usaha-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 7px 8px;
+    border-radius: 2px;
+    background: #e8ebfc;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.usaha-upload i {
+    font-size: 16px;
+    color: var(--usaha-blue);
+}
+
+.usaha-upload:hover {
+    background: #dce4fc;
+}
+
+.usaha-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.usaha-file-info {
+    display: block;
+    color: var(--usaha-muted);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.usaha-file-info:empty {
+    display: none;
+}
+
+.usaha-divider {
+    height: 1px;
+    background: #e8ebf0;
+    margin: 20px 0;
+}
+
+.usaha-workshop {
+    position: relative;
+    min-height: 175px;
+    background: #eef0fc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.usaha-workshop img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.usaha-workshop-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 26px 12px 12px;
+    color: #fff;
+    background: linear-gradient(
+        transparent,
+        rgba(10, 22, 40, .85)
+    );
+}
+
+.usaha-workshop-caption small {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.usaha-workshop-caption p {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.usaha-placeholder {
+    height: 175px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.usaha-placeholder i {
+    font-size: 34px;
+}
+
+/* ================================
+   LEGALITAS
+================================ */
+
+.usaha-legal {
+    margin-top: 30px;
+}
+
+.usaha-legal h4 {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #475569;
+}
+
+.usaha-legal-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #eef0fc;
+    border-radius: 2px;
+    padding: 5px 8px;
+    margin-bottom: 7px;
+    color: #172033;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.usaha-legal-item i {
+    flex-shrink: 0;
+    color: var(--usaha-blue);
+}
+
+.usaha-legal-item input {
+    width: 100%;
+    min-width: 0;
+    padding: 1px 0;
+    outline: none;
+    border: none;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    color: #172033;
+}
+
+/* ================================
+   RINGKASAN KAPASITAS
+================================ */
+
+.usaha-summary-row {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    border-bottom: 1px solid #eef0f4;
+    padding: 11px 0;
+}
+
+.usaha-summary-row label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.usaha-summary-row input,
+.usaha-summary-row textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    background: transparent;
+    border: none;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    resize: vertical;
+}
+
+.usaha-summary-row .usaha-blue-text {
+    color: var(--usaha-blue);
+}
+
+.usaha-utilisasi {
+    background: #eef0fc;
+    padding: 12px;
+    margin-top: 14px;
+    border-radius: 4px;
+}
+
+.usaha-utilisasi-head {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.usaha-utilisasi-head label {
+    font-size: 11px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.usaha-utilisasi-value {
+    color: #0752ba;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.usaha-utilisasi-value input {
+    width: 42px;
+    color: #0752ba;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+    border: 0;
+    outline: none;
+}
+
+.usaha-progress {
+    width: 100%;
+    height: 8px;
+    border-radius: 10px;
+    background: #d5e0fc;
+    margin-top: 9px;
+    overflow: hidden;
+}
+
+.usaha-progress div {
+    height: 100%;
+    border-radius: 10px;
+    background: #0752ba;
+    transition: width .25s;
+}
+
+/* ================================
+   HEADER FORMULIR SEBELAH KANAN
+================================ */
+
+.usaha-main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 20px 18px;
+    background: #eef0fc;
+}
+
+.usaha-main-header h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -.3px;
+    font-weight: 600;
+    color: var(--usaha-text);
+}
+
+.usaha-main-header p {
+    margin-top: 4px;
+    color: #475569;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+.usaha-public-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 100px;
+    padding: 8px 10px;
+    background: #e6ebff;
+    color: #0752ba;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.usaha-main-body {
+    padding: 25px 24px 24px;
+}
+
+/* ================================
+   INPUT DAN TEXTAREA
+================================ */
+
+.usaha-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 0;
+}
+
+.usaha-field {
+    min-width: 0;
+    margin-bottom: 26px;
+}
+
+.usaha-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.usaha-field label b {
+    color: #b91c1c;
+}
+
+.usaha-field input,
+.usaha-field textarea {
+    width: 100%;
+    min-width: 0;
+    color: #172033;
+    font-size: 14px;
+    line-height: 1.65;
+    border: none;
+    border-bottom: 1px solid #edf0f4;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: #fff;
+    padding: 9px 11px;
+}
+
+.usaha-field textarea {
+    display: block;
+    resize: vertical;
+    min-height: 70px;
+}
+
+.usaha-field input:focus,
+.usaha-field textarea:focus {
+    border-bottom-color: #0752ba;
+    box-shadow: 0 1px 0 #0752ba;
+}
+
+.usaha-help {
+    display: block;
+    margin-top: 4px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.usaha-field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.usaha-field-head small {
+    font-size: 11px;
+    color: #53657f;
+    white-space: nowrap;
+}
+
+.usaha-input-right,
+.usaha-input-left {
+    position: relative;
+}
+
+.usaha-input-right input {
+    padding-right: 30px;
+}
+
+.usaha-input-right i {
+    position: absolute;
+    top: 13px;
+    right: 10px;
+    color: #475569;
+    font-size: 15px;
+}
+
+.usaha-input-left input,
+.usaha-input-left textarea {
+    padding-left: 40px;
+}
+
+.usaha-input-left i {
+    position: absolute;
+    top: 13px;
+    left: 12px;
+    color: #53657f;
+    font-size: 15px;
+}
+
+.usaha-input-left .usaha-green {
+    color: #15803d;
+}
+
+/* ================================
+   SECTION VISI, MISI DAN KONTAK
+================================ */
+
+.usaha-form .usaha-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 36px 0 18px !important;
+    font-size: 17px !important;
+    font-weight: 600;
+    color: #172033;
+}
+
+.usaha-section-title i {
+    color: #0752ba;
+}
+
+.usaha-location-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.usaha-coordinate {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 25px;
+}
+
+.usaha-coordinate i {
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    color: #53657f;
+}
+
+.usaha-coordinate input {
+    font-size: 12px;
+}
+
+/* ================================
+   PETA WORKSHOP
+================================ */
+
+.usaha-map {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #eef0fc;
+}
+
+.usaha-map iframe {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border: none;
+}
+
+.usaha-map-footer {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #fff;
+    color: #172033;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.usaha-map-footer a {
+    color: #0752ba;
+    font-size: 11px;
+}
+
+.usaha-map-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 155px;
+    text-align: center;
+    padding: 15px;
+    gap: 10px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.usaha-map-empty i {
+    font-size: 28px;
+    color: #0752ba;
+}
+
+/* ================================
+   FOOTER SIMPAN
+================================ */
+
+.usaha-save {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: 24px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 5px;
+}
+
+.usaha-save-info {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.usaha-save-info strong {
+    color: #172033;
+}
+
+.usaha-save-info i {
+    color: #0752ba;
+    font-size: 16px;
+}
+
+.usaha-save-buttons {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.usaha-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 120px;
+    background: #eef0fc;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 3px;
+    padding: 12px;
+}
+
+.usaha-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 290px;
+    min-height: 55px;
+    padding: 12px 20px;
+    background: #2563eb;
+    border: none;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.usaha-submit:hover {
+    background: #1d4ed8;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1050px) {
+
+    .usaha-sync {
+        display: none;
+    }
+
+    .usaha-form .usaha-grid {
+        grid-template-columns: minmax(215px, 32%) minmax(0, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .usaha-form .usaha-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .usaha-main-header {
+        flex-wrap: wrap;
+    }
+
+    .usaha-save {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .usaha-fields,
+    .usaha-location-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .usaha-main-body {
+        padding: 18px;
+    }
+
+    .usaha-save-buttons {
+        width: 100%;
+    }
+
+    .usaha-reset,
+    .usaha-submit {
+        flex: 1;
+        width: auto;
+        max-width: none;
+    }
+}
