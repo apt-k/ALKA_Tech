@@ -18,9 +18,9 @@
         ['Kategori Produk', 'bi-tags', 'admin.kategori.index', 'admin.kategori.*'],
         ['Data Pelanggan', 'bi-people', 'admin.pelanggan.index', 'admin.pelanggan.*'],
         ['Pengelolaan Pesanan', 'bi-clipboard-check', 'admin.pesanan.index', 'admin.pesanan.*'],
-        ['Pengelolaan Transaksi', 'bi-cash-stack', null, null],
+        ['Pengelolaan Transaksi', 'bi-cash-stack', 'admin.transaksi.index', 'admin.transaksi.*'],
         ['Laporan Keuangan', 'bi-graph-up-arrow', null, null],
-        ['Profil Admin', 'bi-person-gear', null, null],
+        ['Profil Admin', 'bi-person-gear', 'admin.profil.index', 'admin.profil.*'],
     ];
 @endphp
 <div class="app">

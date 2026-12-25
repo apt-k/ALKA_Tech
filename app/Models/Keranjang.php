@@ -17,10 +17,12 @@ class Keranjang extends Model
 
     public function customer(): BelongsTo
     {
-        return $this->belongsTo(Customer::class, 'id_customer', 'id_customer');
+        return $this->belongsTo(Customer::class, 'id_customer', 
+        'id_customer');
     }
     public function produk(): BelongsTo
     {
-        return $this->belongsTo(Produk::class, 'id_produk', 'id_produk');
+        return $this->belongsTo(Produk::class, 'id_produk', 
+        'id_produk');
     }
 }

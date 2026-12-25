@@ -96,14 +96,11 @@
     <form
         action="{{ route('pengajuan.store') }}"
         method="POST"
-        id="checkoutForm"
-    >
+        id="checkoutForm">
 
         @csrf
 
         <div class="checkout-layout">
-
-
             {{-- KOLOM KIRI --}}
             <div class="checkout-left">
 

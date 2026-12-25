@@ -1,0 +1,949 @@
+/* Pengaturan halaman profil */
+.profil-page {
+    --profil-bg: #eef2ff;
+    --profil-blue: #1d4ed8;
+}
+
+.profil-page [hidden] {
+    display: none !important;
+}
+
+.profil-page .page-head {
+    margin-bottom: 25px;
+}
+
+.profil-page .page-head h1 {
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.25;
+}
+
+/* Navigasi tab */
+.profil-tabs {
+    display: flex;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.profil-tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex: 1;
+    padding: 16px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    text-align: center;
+    color: #4b5563;
+}
+
+.profil-tabs a:hover {
+    background: #f8faff;
+}
+
+.profil-tabs a.on {
+    color: var(--profil-blue);
+    border-bottom-color: var(--blue);
+    background: #f7f9ff;
+}
+
+.profil-tabs a i {
+    font-size: 17px;
+}
+
+/* Tata letak dua kolom */
+.profil-grid {
+    display: grid;
+    grid-template-columns: minmax(235px, 1fr) minmax(0, 2.1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.profil-col {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Card */
+.profil-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.profil-card-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 23px;
+    border-bottom: 1px solid var(--line);
+}
+
+.profil-card-title h2 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.profil-card-title h2 i,
+.profil-section i {
+    color: var(--profil-blue);
+    margin-right: 5px;
+}
+
+.profil-card-title .badge {
+    flex: none;
+}
+
+.profil-tinted {
+    background: var(--profil-bg);
+}
+
+.profil-body {
+    padding: 23px;
+}
+
+.profil-center {
+    text-align: center;
+}
+
+/* Foto profil admin */
+.profil-avatar {
+    width: 112px;
+    height: 112px;
+    margin: 4px auto 14px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8edfc;
+    color: #47649f;
+}
+
+.profil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.profil-avatar > i {
+    font-size: 58px;
+}
+
+.profil-camera {
+    width: 35px;
+    height: 35px;
+    background: var(--blue);
+    color: #fff;
+    border: 2px solid #fff;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    cursor: pointer;
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+}
+
+.profil-page h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.profil-muted {
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profil-role {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: var(--profil-blue);
+    background: var(--profil-bg);
+    border: 1px solid #dce4fb;
+    border-radius: 6px;
+    margin: 16px 0;
+    padding: 9px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.profil-separator {
+    border-top: 1px solid var(--line);
+    margin: 20px 0;
+}
+
+/* Unggah gambar */
+.profil-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.profil-file:focus-visible + small {
+    outline: 2px solid var(--blue);
+}
+
+.profil-page label.btn {
+    white-space: normal;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.profil-delete {
+    margin-top: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    cursor: pointer;
+    padding: 8px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Kotak informasi keamanan */
+.profil-note {
+    margin-top: 22px;
+    background: #eef2ff;
+    border: 1px solid #dfe5f5;
+    padding: 13px;
+    border-radius: 7px;
+    display: flex;
+    gap: 10px;
+    text-align: left;
+    font-size: 12px;
+    color: #374151;
+}
+
+.profil-note > i {
+    color: var(--profil-blue);
+    font-size: 18px;
+    flex: none;
+}
+
+.profil-note p {
+    margin-top: 3px;
+}
+
+/* Form */
+.profil-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 4px;
+}
+
+.profil-wide {
+    grid-column: 1 / -1;
+}
+
+.profil-field {
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.profil-field > label:not(.btn) {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 7px;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+.profil-field label b {
+    color: var(--red);
+}
+
+.profil-field > input:not(.profil-file),
+.profil-field textarea,
+.profil-input input,
+.profil-password input {
+    display: block;
+    width: 100%;
+    border: 1px solid #dce0e8;
+    border-radius: 6px;
+    padding: 11px 12px;
+    background: #fff;
+    outline: none;
+    min-width: 0;
+}
+
+.profil-field textarea {
+    resize: vertical;
+    min-height: 84px;
+    line-height: 1.6;
+}
+
+.profil-field input:focus,
+.profil-field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+}
+
+.profil-field input[aria-invalid="true"] {
+    border-color: var(--red);
+}
+
+/* Input dengan ikon */
+.profil-input,
+.profil-password {
+    position: relative;
+}
+
+.profil-input i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #748099;
+    pointer-events: none;
+    font-size: 15px;
+}
+
+.profil-input input {
+    padding-left: 36px;
+}
+
+/* Input kata sandi */
+.profil-password input {
+    padding-right: 38px;
+}
+
+.profil-password button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px;
+    cursor: pointer;
+}
+
+/* Tombol tindakan */
+.profil-actions {
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    margin-top: 7px;
+}
+
+.profil-btn-dark {
+    background: #101827;
+    color: #fff;
+}
+
+.profil-btn-dark:hover {
+    background: #243047;
+}
+
+/* Logo perusahaan */
+.profil-logo {
+    background: #eef1fb;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    min-height: 142px;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+.profil-logo img {
+    max-width: 160px;
+    height: 105px;
+    object-fit: contain;
+}
+
+/* Foto fasilitas workshop */
+.profil-workshop {
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: #eef1fb;
+    color: #68758e;
+    border-radius: 7px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.profil-workshop img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.profil-workshop i {
+    font-size: 32px;
+}
+
+.profil-workshop p {
+    font-size: 12px;
+}
+
+.profil-upload {
+    background: #e8edff;
+    color: #1e40af;
+}
+
+.profil-upload:hover {
+    background: #dbe5ff;
+}
+
+/* Bagian informasi usaha */
+.profil-section {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin: 22px 0 16px !important;
+    font-size: 16px !important;
+}
+
+.profil-field > .profil-count-label {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.profil-count-label small {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    font-weight: 400;
+}
+
+/* Tautan lokasi Google Maps */
+.profil-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: var(--profil-blue);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Bagian penyimpanan */
+.profil-save {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    flex-wrap: wrap;
+}
+
+.profil-save .profil-muted {
+    flex: 1;
+    min-width: 190px;
+}
+
+.profil-save-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Pesan kesalahan */
+.profil-error {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+    color: #b91c1c;
+}
+
+/* Responsive */
+@media (max-width: 1250px) {
+
+    .profil-card-title {
+        flex-wrap: wrap;
+    }
+
+    .profil-grid {
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+    }
+}
+
+@media (max-width: 790px) {
+
+    .profil-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-save-buttons {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .profil-tabs {
+        flex-direction: column;
+    }
+
+    .profil-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-body,
+    .profil-card-title {
+        padding: 16px;
+    }
+
+    .profil-actions > *,
+    .profil-save-buttons > * {
+        flex: 1 1 100%;
+    }
+}
+
+/* ==========================================
+   HALAMAN INFORMASI TENTANG USAHA
+========================================== */
+
+.usaha-grid {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) minmax(0, 2.1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.usaha-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.usaha-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Header card */
+
+.usaha-card-header {
+    background: #eef0ff;
+    padding: 17px 20px;
+}
+
+.usaha-card-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #182132;
+    margin: 0;
+}
+
+.usaha-card-header h2 i {
+    color: #0752ba;
+    margin-right: 6px;
+}
+
+.usaha-card-body {
+    padding: 22px 20px;
+}
+
+.usaha-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    color: #202939;
+}
+
+/* Logo perusahaan */
+
+.usaha-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: #eef0fc;
+    border-radius: 4px;
+    min-height: 160px;
+}
+
+.usaha-logo img {
+    width: 145px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.usaha-divider {
+    border-top: 1px solid #e5e7eb;
+    margin: 22px 0;
+}
+
+/* Foto Workshop */
+
+.usaha-workshop {
+    position: relative;
+    background: #eef0fc;
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 170px;
+}
+
+.usaha-workshop img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.usaha-workshop-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 12px 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(13, 26, 48, 0.85)
+    );
+    color: #ffffff;
+}
+
+.usaha-workshop-caption small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.usaha-workshop-caption strong {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.usaha-no-image {
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    gap: 8px;
+}
+
+.usaha-no-image i {
+    font-size: 35px;
+}
+
+.usaha-no-image p {
+    font-size: 12px;
+}
+
+.usaha-identity h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.usaha-identity p {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Ringkasan usaha */
+
+.usaha-summary-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eef0f4;
+    font-size: 12px;
+}
+
+.usaha-summary-row:last-child {
+    border-bottom: none;
+}
+
+.usaha-summary-row span {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.usaha-summary-row strong {
+    color: #172033;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Header formulir sebelah kanan */
+
+.usaha-main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 24px;
+}
+
+.usaha-main-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.usaha-main-header p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.usaha-public {
+    color: #0752ba;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e1e7ff;
+    padding: 8px 12px;
+    white-space: nowrap;
+    border-radius: 4px;
+}
+
+.usaha-main-body {
+    padding: 25px 24px;
+}
+
+/* Formulir */
+
+.usaha-field {
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.usaha-field label {
+    display: block;
+    color: #182132;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.usaha-field label b {
+    color: #dc2626;
+}
+
+.usaha-field input,
+.usaha-field textarea {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    padding: 12px 10px;
+    font-size: 14px;
+    color: #172033;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.2s;
+}
+
+.usaha-field input:focus,
+.usaha-field textarea:focus {
+    border-bottom-color: #2563eb;
+    box-shadow: 0 1px 0 #2563eb;
+}
+
+.usaha-field textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.usaha-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.usaha-input-icon {
+    position: relative;
+}
+
+.usaha-input-icon i {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    font-size: 16px;
+    color: #53657f;
+}
+
+.usaha-input-icon input,
+.usaha-input-icon textarea {
+    padding-left: 36px;
+}
+
+/* Bagian visi dan kontak */
+
+.usaha-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px !important;
+    font-weight: 600;
+    color: #172033;
+    margin: 28px 0 20px !important;
+}
+
+.usaha-section-title i {
+    color: #0752ba;
+}
+
+/* Google Maps */
+
+.usaha-map {
+    border-radius: 5px;
+    background: #eef0fc;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.usaha-map iframe {
+    width: 100%;
+    height: 210px;
+    display: block;
+    border: 0;
+}
+
+.usaha-map-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f7f9ff;
+    padding: 12px 14px;
+    font-size: 12px;
+}
+
+.usaha-map-footer a {
+    color: #0752ba;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.usaha-map-empty {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+    gap: 12px;
+    padding: 15px;
+}
+
+.usaha-map-empty i {
+    color: #0752ba;
+    font-size: 30px;
+}
+
+/* Footer penyimpanan */
+
+.usaha-save {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    background: #ffffff;
+    border-radius: 5px;
+    margin-top: 25px;
+    padding: 20px 22px;
+}
+
+.usaha-update-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.usaha-update-info i {
+    color: #0752ba;
+    font-size: 18px;
+}
+
+.usaha-save-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usaha-reset {
+    background: #eef0fc;
+    color: #172033;
+    border-radius: 4px;
+    padding: 12px 20px;
+}
+
+.usaha-save-actions .btn-primary {
+    border-radius: 4px;
+    padding: 12px 22px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .usaha-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .usaha-main-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .usaha-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .usaha-main-body {
+        padding: 18px;
+    }
+
+    .usaha-save-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .usaha-save-actions .btn {
+        flex: 1;
+    }
+
+    .usaha-update-info {
+        min-width: 100%;
+    }
+}
