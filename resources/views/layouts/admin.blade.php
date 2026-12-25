@@ -19,7 +19,7 @@
         ['Data Pelanggan', 'bi-people', 'admin.pelanggan.index', 'admin.pelanggan.*'],
         ['Pengelolaan Pesanan', 'bi-clipboard-check', 'admin.pesanan.index', 'admin.pesanan.*'],
         ['Pengelolaan Transaksi', 'bi-cash-stack', 'admin.transaksi.index', 'admin.transaksi.*'],
-        ['Laporan Keuangan', 'bi-graph-up-arrow', null, null],
+        ['Laporan Keuangan', 'bi-graph-up-arrow', 'admin.laporan.index', 'admin.laporan.*'],
         ['Profil Admin', 'bi-person-gear', 'admin.profil.index', 'admin.profil.*'],
     ];
 @endphp

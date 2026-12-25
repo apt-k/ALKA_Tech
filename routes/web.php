@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\TransaksiController;
+use App\Http\Controllers\Admin\LaporanKeuanganController;
 use App\Http\Controllers\Admin\ProfilAdminController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\KatalogProdukController;
@@ -113,6 +114,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/transaksi/sinkron', [TransaksiController::class, 'sinkron'])->name('transaksi.sinkron');
         Route::get('/transaksi/{id_transaksi}', [TransaksiController::class, 'detail'])
             ->whereNumber('id_transaksi')->name('transaksi.detail');
+
+        // Laporan Keuangan (ALK-014)
+        Route::get('/laporan-keuangan', [LaporanKeuanganController::class, 'tampilLaporan'])->name('laporan.index');
+        Route::get('/laporan-keuangan/cetak', [LaporanKeuanganController::class, 'cetakLaporan'])->name('laporan.cetak');
         
         // Profil Admin dan Informasi Usaha
         Route::get('/profil', [ProfilAdminController::class, 'index'])

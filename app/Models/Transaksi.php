@@ -2,64 +2,105 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection as SupportCollection;
 
 class Transaksi extends Model
 {
+    public const STATUS_LUNAS = ['settlement', 'capture', 'berhasil'];
+
     protected $table = 'transaksi';
     protected $primaryKey = 'id_transaksi';
-    protected $fillable = [
-        'id_pesanan', 'order_id_midtrans', 'metode_pembayaran',
-        'jumlah_bayar', 'status_pembayaran', 'tanggal_transaksi',
-    ];
 
-    public const KELOMPOK_STATUS = [
-        'berhasil' => ['settlement', 'capture'],
-        'menunggu' => ['pending'],
-        'gagal' => ['deny', 'failure'],
-        'kedaluwarsa' => ['expire'],
-        'dibatalkan' => ['cancel'],
+    protected $fillable = [
+        'id_pesanan',
+        'order_id_midtrans',
+        'metode_pembayaran',
+        'jumlah_bayar',
+        'status_pembayaran',
+        'tanggal_transaksi',
     ];
 
     protected function casts(): array
     {
-        return ['jumlah_bayar' => 'decimal:2', 'tanggal_transaksi' => 'datetime'];
+        return [
+            'jumlah_bayar' => 'decimal:2',
+            'tanggal_transaksi' => 'datetime',
+        ];
     }
 
-    public function pesanan(): BelongsTo { return $this->belongsTo(Pesanan::class, 'id_pesanan', 'id_pesanan'); }
-
-    public function kodeTransaksi(): string
+    public function pesanan(): BelongsTo
     {
-        return 'TRX-' . str_pad($this->id_transaksi, 6, '0', STR_PAD_LEFT);
+        return $this->belongsTo(Pesanan::class, 'id_pesanan', 'id_pesanan');
     }
 
-    // [teks, kelas CSS]
-    public static function labelStatusDari(?string $status): array
+    /**
+     * Mengambil seluruh transaksi lunas dalam rentang tanggal tertentu.
+     */
+    public static function ambilLaporanPeriode(string $tanggal_mulai, string $tanggal_akhir): Collection
     {
-        return match (true) {
-            in_array($status, ['settlement', 'capture'], true) => ['Berhasil', 'tx-ok'],
-            $status === 'pending' => ['Menunggu', 'tx-warn'],
-            in_array($status, ['deny', 'failure'], true) => ['Gagal', 'tx-bad'],
-            $status === 'expire' => ['Kedaluwarsa', 'tx-gray'],
-            $status === 'cancel' => ['Dibatalkan', 'tx-gray'],
-            default => [ucfirst((string) $status), 'tx-gray'],
-        };
+        return self::query()
+            ->with(['pesanan.customer'])
+            ->whereIn('status_pembayaran', self::STATUS_LUNAS)
+            ->whereDate('tanggal_transaksi', '>=', $tanggal_mulai)
+            ->whereDate('tanggal_transaksi', '<=', $tanggal_akhir)
+            ->orderByDesc('tanggal_transaksi')
+            ->orderByDesc('id_transaksi')
+            ->get();
     }
 
-    // [label singkat, keterangan]
-    public static function labelMetode(?string $tipe): array
+    /**
+     * Mengelompokkan transaksi lunas per tanggal untuk tabel rekap & grafik batang.
+     */
+    public static function ambilRekapHarian(Collection $transaksi): SupportCollection
     {
-        return match ($tipe) {
-            null, '' => ['-', 'Belum dipilih'],
-            'bank_transfer' => ['VA', 'Virtual Account'],
-            'echannel' => ['Mandiri', 'Bill Payment'],
-            'gopay' => ['GoPay', 'E-Wallet'],
-            'shopeepay' => ['ShopeePay', 'E-Wallet'],
-            'qris' => ['QRIS', 'QR Pay'],
-            'credit_card' => ['Kartu', 'Kartu Kredit/Debit'],
-            'cstore' => ['Gerai', 'Minimarket'],
-            default => [strtoupper(str_replace('_', ' ', $tipe)), ''],
-        };
+        return $transaksi
+            ->groupBy(fn (self $trx) => $trx->tanggal_transaksi->format('Y-m-d'))
+            ->map(function (Collection $grup, string $tanggal) {
+                $nomorPesanan = $grup
+                    ->map(fn (self $trx) => $trx->pesanan ? $trx->pesanan->nomorPesanan() : $trx->order_id_midtrans)
+                    ->unique()
+                    ->values();
+
+                $keterangan = $nomorPesanan->count() <= 2
+                    ? $nomorPesanan->implode(', ')
+                    : $nomorPesanan->first() . ' (+' . ($nomorPesanan->count() - 1) . ' lainnya)';
+
+                return (object) [
+                    'tanggal' => $tanggal,
+                    'tanggal_carbon' => $grup->first()->tanggal_transaksi->copy()->startOfDay(),
+                    'jumlah_lunas' => $grup->count(),
+                    'pendapatan' => (float) $grup->sum('jumlah_bayar'),
+                    'keterangan' => $keterangan,
+                ];
+            })
+            ->sortKeysDesc()
+            ->values();
+    }
+
+    /**
+     * Menghitung total pendapatan, jumlah transaksi lunas, dan distribusi jenis pesanan.
+     */
+    public static function hitungRingkasanLaporan(Collection $transaksi): array
+    {
+        $totalLunas = $transaksi->count();
+        $totalPendapatan = (float) $transaksi->sum('jumlah_bayar');
+
+        $jumlahStandar = $transaksi->filter(
+            fn (self $trx) => strtolower((string) ($trx->pesanan->jenis_pesanan ?? 'standar')) === 'standar'
+        )->count();
+
+        $jumlahKustom = max(0, $totalLunas - $jumlahStandar);
+        $persenStandar = $totalLunas > 0 ? round(($jumlahStandar / $totalLunas) * 100, 1) : 0;
+
+        return [
+            'total_pendapatan' => $totalPendapatan,
+            'total_lunas' => $totalLunas,
+            'jumlah_standar' => $jumlahStandar,
+            'jumlah_kustom' => $jumlahKustom,
+            'persen_standar' => $persenStandar,
+        ];
     }
 }
