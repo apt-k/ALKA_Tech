@@ -82,6 +82,8 @@ Route::post('/midtrans/notification', [PengajuanPemesananController::class, 'not
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+    Route::get('/lupa-password', [AuthController::class, 'showForgotForm'])->name('password.request');
+    Route::post('/lupa-password', [AuthController::class, 'resetPassword'])->name('password.reset');
 
     Route::middleware('auth:admin')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
