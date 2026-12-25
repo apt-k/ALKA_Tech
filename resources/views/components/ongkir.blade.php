@@ -1,31 +1,81 @@
 @php
 
-    $standar = ($jenis ?? 'standar') === 'standar';
+    $jenisForm = $jenis ?? 'standar';
 
-    $fieldClass = $standar
-        ? 'checkout-field'
-        : 'custom-form-group';
+    $standar = $jenisForm === 'standar';
 
-    $inputClass = $standar
-        ? 'checkout-input-wrap'
-        : 'custom-input-wrap';
+    $profil = $jenisForm === 'profil';
 
-    $textareaClass = $standar
-        ? 'checkout-textarea-wrap'
-        : 'custom-textarea-wrap';
+    $bolehEdit = !$profil || ($modeEdit ?? false);
 
-    $errorClass = $standar
-        ? 'checkout-error-text'
-        : 'custom-error';
+
+    // Menyesuaikan class berdasarkan halaman
+    $fieldClass = $profil
+        ? 'profil-form-group'
+        : ($standar
+            ? 'checkout-field'
+            : 'custom-form-group');
+
+    $inputClass = $profil
+        ? 'profil-input-wrap'
+        : ($standar
+            ? 'checkout-input-wrap'
+            : 'custom-input-wrap');
+
+    $textareaClass = $profil
+        ? 'profil-textarea'
+        : ($standar
+            ? 'checkout-textarea-wrap'
+            : 'custom-textarea-wrap');
+
+    $errorClass = $profil
+        ? 'profil-error'
+        : ($standar
+            ? 'checkout-error-text'
+            : 'custom-error');
+
+    $labelClass = $profil
+        ? 'profil-label-row'
+        : ($standar
+            ? 'checkout-label-row'
+            : '');
 
     $buttonClass = $standar
         ? 'checkout-pay-button'
         : 'custom-submit-button';
 
-    $alamatId = $standar
-        ? 'alamat'
-        : 'alamatPengiriman';
+    $alamatId = $profil
+        ? 'alamatCustomer'
+        : ($standar
+            ? 'alamat'
+            : 'alamatPengiriman');
 
+
+    // Mengambil alamat dari model Customer
+    $alamatTersimpan =
+        \App\Models\Customer::pecahAlamat(
+            $customer->alamat ?? null
+        );
+
+
+    // Mengambil nilai default setiap field
+    $nilaiAlamat = function ($field) use (
+        $alamatTersimpan,
+        $profil,
+        $bolehEdit
+    ) {
+
+        $nilai = $alamatTersimpan[$field] ?? '';
+
+        if ($profil && !$bolehEdit) {
+            return $nilai;
+        }
+
+        return old($field, $nilai);
+    };
+
+
+    // Daftar informasi wilayah
     $wilayah = [
 
         [
@@ -56,29 +106,46 @@
 
 @endphp
 
+
 <div
-    data-ongkir-widget
+    @if ($profil)
 
-    data-url-cari="{{ route('ongkir.cari') }}"
+        class="profil-address-fields"
 
-    data-url-hitung="{{ route('ongkir.hitung') }}"
+    @else
+
+        data-ongkir-widget
+
+        data-url-cari="{{ route('ongkir.cari') }}"
+
+        data-url-hitung="{{ route('ongkir.hitung') }}"
+
+    @endif
 >
 
     {{-- INFORMASI WILAYAH --}}
-    <div style="
-        display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(135px, 1fr));
-        gap: 0 12px;
-    ">
+    <div
+        @if ($profil)
+
+            class="profil-alamat-grid"
+
+        @else
+
+            style="
+                display: grid;
+                grid-template-columns:
+                    repeat(auto-fit, minmax(135px, 1fr));
+                gap: 0 12px;
+            "
+
+        @endif
+    >
 
         @foreach ($wilayah as $field)
 
             <div class="{{ $fieldClass }}">
 
-                <div class="{{ $standar
-                    ? 'checkout-label-row'
-                    : '' }}">
+                <div class="{{ $labelClass }}">
 
                     <label for="{{ $field['nama'] }}">
 
@@ -94,11 +161,17 @@
                         type="text"
                         name="{{ $field['nama'] }}"
                         id="{{ $field['nama'] }}"
-                        value="{{ old($field['nama']) }}"
+                        value="{{ $nilaiAlamat($field['nama']) }}"
                         placeholder="{{ $field['placeholder'] }}"
                         maxlength="100"
-                        data-ongkir-field
-                        required
+                        @readonly(!$bolehEdit)
+
+                        @unless ($profil)
+
+                            data-ongkir-field
+                            required
+
+                        @endunless
                     >
 
                     <i class="bi bi-geo-alt"></i>
@@ -122,12 +195,17 @@
     </div>
 
 
+    @if ($profil)
+
+        <div class="profil-alamat-grid">
+
+    @endif
+
+
     {{-- KODE POS --}}
     <div class="{{ $fieldClass }}">
 
-        <div class="{{ $standar
-            ? 'checkout-label-row'
-            : '' }}">
+        <div class="{{ $labelClass }}">
 
             <label for="kode_pos">
 
@@ -143,13 +221,19 @@
                 type="text"
                 name="kode_pos"
                 id="kode_pos"
-                value="{{ old('kode_pos') }}"
+                value="{{ $nilaiAlamat('kode_pos') }}"
                 placeholder="Masukkan 5 digit kode pos"
                 inputmode="numeric"
                 pattern="[0-9]{5}"
                 maxlength="5"
-                data-ongkir-field
-                required
+                @readonly(!$bolehEdit)
+
+                @unless ($profil)
+
+                    data-ongkir-field
+                    required
+
+                @endunless
             >
 
             <i class="bi bi-mailbox"></i>
@@ -172,9 +256,7 @@
     {{-- NAMA JALAN / LOKASI UMUM --}}
     <div class="{{ $fieldClass }}">
 
-        <div class="{{ $standar
-            ? 'checkout-label-row'
-            : '' }}">
+        <div class="{{ $labelClass }}">
 
             <label for="lokasi_umum">
 
@@ -190,18 +272,24 @@
                 type="text"
                 name="lokasi_umum"
                 id="lokasi_umum"
-                value="{{ old('lokasi_umum') }}"
-                placeholder="Nama jalan atau titik antar umum"
+                value="{{ $nilaiAlamat('lokasi_umum') }}"
+                placeholder="Nama jalan atau lokasi umum"
                 maxlength="150"
-                data-ongkir-field
-                required
+                @readonly(!$bolehEdit)
+
+                @unless ($profil)
+
+                    data-ongkir-field
+                    required
+
+                @endunless
             >
 
             <i class="bi bi-signpost"></i>
 
         </div>
 
-        <small>
+        <small class="{{ $profil ? 'profil-help' : '' }}">
 
             Gunakan nama jalan atau lokasi umum yang
             sesuai dengan tujuan pengiriman.
@@ -221,12 +309,17 @@
     </div>
 
 
+    @if ($profil)
+
+        </div>
+
+    @endif
+
+
     {{-- ALAMAT LENGKAP --}}
     <div class="{{ $fieldClass }}">
 
-        <div class="{{ $standar
-            ? 'checkout-label-row'
-            : '' }}">
+        <div class="{{ $labelClass }}">
 
             <label for="{{ $alamatId }}">
 
@@ -242,11 +335,19 @@
                 name="alamat"
                 id="{{ $alamatId }}"
                 rows="{{ $standar ? 4 : 3 }}"
-                maxlength="{{ $standar ? 2000 : 1000 }}"
-                placeholder="Nomor rumah, RT/RW, dan detail alamat pengiriman"
-                data-ongkir-field
-                required
-            >{{ old('alamat', $customer->alamat ?? '') }}</textarea>
+                maxlength="{{ $profil
+                    ? 255
+                    : ($standar ? 2000 : 1000) }}"
+                placeholder="Nomor rumah, RT/RW, patokan dan detail alamat pengiriman"
+                @readonly(!$bolehEdit)
+
+                @unless ($profil)
+
+                    data-ongkir-field
+                    required
+
+                @endunless
+            >{{ $nilaiAlamat('alamat') }}</textarea>
 
             <i class="bi bi-geo-alt"></i>
 
@@ -262,175 +363,191 @@
 
         @enderror
 
-    </div>
+        @if ($profil)
 
+            <small class="profil-help">
 
-    {{-- TOMBOL CARI LOKASI --}}
-    <div class="{{ $fieldClass }}">
+                Alamat dapat digunakan kembali saat
+                pengajuan pemesanan. Total informasi alamat
+                maksimal 255 karakter.
 
-        <button
-            type="button"
-            class="{{ $buttonClass }}"
-            data-ongkir-cari
-            style="width: 100%;"
-        >
+            </small>
 
-            <i class="bi bi-search"></i>
-
-            Cari Lokasi Pengiriman
-
-        </button>
+        @endif
 
     </div>
 
 
-    {{-- HASIL PENCARIAN --}}
-    <div
-        class="{{ $fieldClass }}"
-        data-ongkir-hasil
-        hidden
-    >
+    {{-- PENCARIAN DAN PERHITUNGAN ONGKIR --}}
+    {{-- HANYA UNTUK PEMESANAN STANDAR DAN KUSTOM --}}
+    @unless ($profil)
 
-        <div class="{{ $standar
-            ? 'checkout-label-row'
-            : '' }}">
-
-            <label for="pilihanLokasi">
-
-                Pilih Lokasi Pengiriman
-
-            </label>
-
-        </div>
-
-        <select
-            name="titik_kirim"
-            id="pilihanLokasi"
-            data-ongkir-pilihan
-            required
-            disabled
-            style="
-                width: 100%;
-                min-height: 42px;
-                padding: 10px;
-                background: #f0f1fc;
-                border: 1px solid transparent;
-                border-radius: 8px;
-                font-family: inherit;
-                color: #142d4f;
-            "
-        >
-
-            <option value="">
-
-                Pilih lokasi yang sesuai
-
-            </option>
-
-        </select>
-
-
-        <div style="margin-top: 8px;">
-
-            <small data-ongkir-jenis></small>
-
-            <a
-                data-ongkir-maps
-                target="_blank"
-                rel="noopener noreferrer"
-                hidden
-            >
-
-                <i class="bi bi-map"></i>
-
-                Periksa lokasi di Google Maps
-
-            </a>
-
-        </div>
-
-        <small>
-
-            Pastikan lokasi yang dipilih sesuai dengan
-            titik pengiriman yang disepakati.
-
-        </small>
-
-
-        <div style="margin-top: 10px;">
+        {{-- TOMBOL CARI LOKASI --}}
+        <div class="{{ $fieldClass }}">
 
             <button
                 type="button"
                 class="{{ $buttonClass }}"
-                data-ongkir-hitung
+                data-ongkir-cari
                 style="width: 100%;"
-                disabled
             >
 
-                <i class="bi bi-calculator"></i>
+                <i class="bi bi-search"></i>
 
-                Hitung Ongkos Kirim
+                Cari Lokasi Pengiriman
 
             </button>
 
         </div>
 
-    </div>
+
+        {{-- HASIL PENCARIAN --}}
+        <div
+            class="{{ $fieldClass }}"
+            data-ongkir-hasil
+            hidden
+        >
+
+            <div class="{{ $labelClass }}">
+
+                <label for="pilihanLokasi">
+
+                    Pilih Lokasi Pengiriman
+
+                </label>
+
+            </div>
+
+            <select
+                name="titik_kirim"
+                id="pilihanLokasi"
+                data-ongkir-pilihan
+                required
+                disabled
+                style="
+                    width: 100%;
+                    min-height: 42px;
+                    padding: 10px;
+                    background: #f0f1fc;
+                    border: 1px solid transparent;
+                    border-radius: 8px;
+                    font-family: inherit;
+                    color: #142d4f;
+                "
+            >
+
+                <option value="">
+
+                    Pilih lokasi yang sesuai
+
+                </option>
+
+            </select>
 
 
-    {{-- STATUS PERHITUNGAN --}}
-    <small
-        data-ongkir-pesan
-        role="status"
-        aria-live="polite"
-    >
+            <div style="margin-top: 8px;">
 
-        Lengkapi alamat dan cari lokasi pengiriman.
+                <small data-ongkir-jenis></small>
 
-    </small>
+                <a
+                    data-ongkir-maps
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                >
 
-    @error('titik_kirim')
+                    <i class="bi bi-map"></i>
 
-        <small class="{{ $errorClass }}">
+                    Periksa lokasi di Google Maps
 
-            {{ $message }}
+                </a>
+
+            </div>
+
+            <small>
+
+                Pastikan lokasi yang dipilih sesuai dengan
+                titik pengiriman yang disepakati.
+
+            </small>
+
+
+            <div style="margin-top: 10px;">
+
+                <button
+                    type="button"
+                    class="{{ $buttonClass }}"
+                    data-ongkir-hitung
+                    style="width: 100%;"
+                    disabled
+                >
+
+                    <i class="bi bi-calculator"></i>
+
+                    Hitung Ongkos Kirim
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        {{-- STATUS PERHITUNGAN --}}
+        <small
+            data-ongkir-pesan
+            role="status"
+            aria-live="polite"
+        >
+
+            Lengkapi alamat dan cari lokasi pengiriman.
 
         </small>
 
-    @enderror
+        @error('titik_kirim')
+
+            <small class="{{ $errorClass }}">
+
+                {{ $message }}
+
+            </small>
+
+        @enderror
 
 
-    {{-- ATRIBUSI SUMBER PETA --}}
-    <div style="margin: 8px 0 12px;">
+        {{-- ATRIBUSI SUMBER PETA --}}
+        <div style="margin: 8px 0 12px;">
 
-        <small>
+            <small>
 
-            Sumber lokasi dan jarak:
+                Sumber lokasi dan jarak:
 
-            <a
-                href="https://openrouteservice.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+                <a
+                    href="https://openrouteservice.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
 
-                HeiGIT / openrouteservice
+                    HeiGIT / openrouteservice
 
-            </a>
+                </a>
 
-            ·
+                ·
 
-            <a
-                href="https://www.openstreetmap.org/copyright"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+                <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
 
-                © OpenStreetMap contributors
+                    © OpenStreetMap contributors
 
-            </a>
+                </a>
 
-        </small>
+            </small>
 
-    </div>
+        </div>
+
+    @endunless
 
 </div>

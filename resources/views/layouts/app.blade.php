@@ -46,14 +46,27 @@
             </a>
 
             @if ($pelanggan)
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="btn btn-navy btn-sm">Keluar</button>
-                </form>
-                <span class="avatar" title="{{ $pelanggan->nama_customer }}">{{ $inisial }}</span>
+
+            <a
+                href="{{ route('profil.index') }}"
+                class="avatar profil-avatar {{ request()->routeIs('profil.*') ? 'active' : '' }}"
+                title="Profil {{ $pelanggan->nama_customer }}"
+                aria-label="Profil Pengguna">
+                <i class="bi bi-person"></i>
+            </a>
             @else
-                <a href="{{ route('login') }}" class="btn btn-navy btn-sm">Masuk</a>
-                <a href="{{ route('login') }}" class="avatar" aria-label="Masuk"><i class="bi bi-person"></i></a>
+                <a
+                    href="{{ route('login') }}"
+                    class="btn btn-navy btn-sm">
+                    Masuk
+                </a>
+
+                <a
+                    href="{{ route('login') }}"
+                    class="avatar"
+                    aria-label="Masuk">
+                    <i class="bi bi-person"></i>
+                </a>
             @endif
 
             <button class="menu-btn" type="button" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">

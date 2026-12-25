@@ -20,6 +20,7 @@ use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\PenawaranController;
 use App\Http\Controllers\TentangUsahaController;
 use App\Http\Controllers\OngkirController;
+use App\Http\Controllers\ProfilPenggunaController;
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogProdukController::class, 'tampilKatalog'])->name('katalog.index');
@@ -95,6 +96,13 @@ Route::middleware('auth:customer')->group(function () {
         ->whereNumber('id_pesanan')->name('penawaran.tolak');
     Route::post('/riwayat-pesanan/{id_pesanan}/tawar', [PenawaranController::class, 'tawarPenawaran'])
         ->whereNumber('id_pesanan')->name('penawaran.tawar');
+
+    // Profil Pengguna
+    Route::get('/profil', [ProfilPenggunaController::class, 'tampilProfil'])
+        ->name('profil.index');
+
+    Route::patch('/profil', [ProfilPenggunaController::class, 'ubahProfil'])
+        ->name('profil.update');
 });
 
 // ---------- Notifikasi Midtrans ----------
