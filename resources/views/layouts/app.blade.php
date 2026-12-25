@@ -33,7 +33,10 @@
                 class="{{ request()->routeIs('tentang-usaha.*') ? 'on' : '' }}">
                     Tentang Usaha
             </a>
-            <a href="{{ route('riwayat.index') }}">Riwayat Pesanan</a>
+            <a href="{{ route('riwayat.index') }}"
+                class="{{ request()->routeIs('riwayat.*') ? 'on' : '' }}">
+                Riwayat Pesanan
+            </a>
         </nav>
 
         <div class="actions">
