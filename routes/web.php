@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProdukController as AdminProdukController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\PesananController;
+use App\Http\Controllers\Admin\TransaksiController;
+use App\Http\Controllers\Admin\ProfilAdminController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\KatalogProdukController;
 use App\Http\Controllers\KeranjangController;
@@ -14,6 +16,7 @@ use App\Http\Controllers\PengajuanPemesananController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\PenawaranController;
+
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogProdukController::class, 'tampilKatalog'])->name('katalog.index');
@@ -85,12 +88,30 @@ Route::prefix('admin')->name('admin.')->group(function () {
         
         // Pengelolaan Pesanan
         Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
-        Route::get('/pesanan/{id_pesanan}', [PesananController::class, 'show'])->whereNumber('id_pesanan')->name('pesanan.show');
-        Route::post('/pesanan/{id_pesanan}/status', [PesananController::class, 'ubahStatus'])->whereNumber('id_pesanan')->name('pesanan.status');
+        Route::get('/pesanan/{id_pesanan}', [PesananController::class, 'show'])->whereNumber('id_pesanan')
+            ->name('pesanan.show');
+        Route::post('/pesanan/{id_pesanan}/status', [PesananController::class, 'ubahStatus'])->whereNumber('id_pesanan')
+            ->name('pesanan.status');
         Route::post('/pesanan/{id_pesanan}/penawaran', [PesananController::class, 'kirimPenawaran'])->whereNumber('id_pesanan')->name('pesanan.penawaran');
         Route::post('/pesanan/{id_pesanan}/tawaran/setujui', [PesananController::class, 'setujuiTawaran'])->whereNumber('id_pesanan')->name('pesanan.tawaran.setujui');
         Route::post('/pesanan/{id_pesanan}/tawaran/tolak', [PesananController::class, 'tolakTawaran'])->whereNumber('id_pesanan')->name('pesanan.tawaran.tolak');
         
+        // Pengelolaan Transaksi
+        Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+        Route::get('/transaksi/unduh', [TransaksiController::class, 'unduh'])->name('transaksi.unduh');
+        Route::post('/transaksi/sinkron', [TransaksiController::class, 'sinkron'])->name('transaksi.sinkron');
+        Route::get('/transaksi/{id_transaksi}', [TransaksiController::class, 'detail'])
+            ->whereNumber('id_transaksi')->name('transaksi.detail');
+        
+        // Profil Admin dan Informasi Usaha
+        Route::get('/profil', [ProfilAdminController::class, 'index'])
+            ->name('profil.index');
+        Route::patch('/profil/akun', [ProfilAdminController::class, 'updateAkun'])
+            ->name('profil.akun.update');
+        Route::patch('/profil/password', [ProfilAdminController::class, 'updatePassword'])
+            ->name('profil.password.update');
+        Route::patch('/profil/usaha', [ProfilAdminController::class, 'updateUsaha'])
+            ->name('profil.usaha.update');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

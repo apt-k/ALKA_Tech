@@ -222,9 +222,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const message = document.getElementById('midtransMessage');
 
     const snapToken = @json($snapToken);
-    const sinkronUrl = @json(route('pembayaran.sinkron', $pesanan->id_pesanan));
+    const sinkronUrl = @json(route('pembayaran.sinkron', $pesanan
+        ->id_pesanan));
     const riwayatUrl = @json(route('riwayat.index'));
-
     async function sinkronLaluPindah() {
         try {
             await fetch(sinkronUrl, {

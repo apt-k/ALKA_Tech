@@ -11,16 +11,9 @@ class Pesanan extends Model
     protected $table = 'pesanan';
     protected $primaryKey = 'id_pesanan';
     protected $fillable = [
-        'id_customer',
-        'id_kustomisasi',
-        'id_admin',
-        'tanggal_pesanan',
-        'jenis_pesanan',
-        'status_pesanan',
-        'total_harga',
-        'ongkir',
-        'nama_penerima',
-        'no_hp',
+        'id_customer','id_kustomisasi','id_admin',
+        'tanggal_pesanan','jenis_pesanan','status_pesanan',
+        'total_harga','ongkir','nama_penerima','no_hp',
         'alamat',
     ];
 
@@ -48,15 +41,18 @@ class Pesanan extends Model
     }
     public function detailPesanan(): HasMany
     {
-        return $this->hasMany(DetailPesanan::class, 'id_pesanan', 'id_pesanan');
+        return $this->hasMany(DetailPesanan::class, 'id_pesanan', 
+        'id_pesanan');
     }
     public function penawaran(): HasMany
     {
-        return $this->hasMany(Penawaran::class, 'id_pesanan', 'id_pesanan');
+        return $this->hasMany(Penawaran::class, 'id_pesanan', 
+        'id_pesanan');
     }
     public function transaksi(): HasMany
     {
-        return $this->hasMany(Transaksi::class, 'id_pesanan', 'id_pesanan');
+        return $this->hasMany(Transaksi::class, 'id_pesanan', 
+        'id_pesanan');
     }
 
     private const PELACAK_STANDAR = [

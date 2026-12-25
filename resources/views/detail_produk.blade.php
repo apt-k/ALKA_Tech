@@ -97,7 +97,8 @@
 
                 <div class="cta-row">
                     <button type="submit" class="btn btn-soft btn-lg"><i class="bi bi-bag"></i> Masukkan Keranjang</button>
-                    <a href="{{ route('kustomisasi.create', $product->id_produk) }}" class="btn btn-navy btn-lg"><i class="bi bi-sliders"></i> Kustomisasi</a>
+                    <a href="{{ route('kustomisasi.create', $product->id_produk) }}" class="btn btn-navy btn-lg">
+                        <i class="bi bi-sliders"></i> Kustomisasi</a>
                 </div>
             </form>
 

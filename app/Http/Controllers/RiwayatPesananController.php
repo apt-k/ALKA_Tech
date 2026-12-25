@@ -95,7 +95,8 @@ class RiwayatPesananController extends Controller
         }
 
         // Hanya pesanan yang menunggu pembayaran dan sudah punya harga
-        if ($pesanan->status_pesanan !== 'Menunggu Pembayaran' || $pesanan->total_harga === null) {
+        if ($pesanan->status_pesanan !== 'Menunggu Pembayaran' || 
+            $pesanan->total_harga === null) {
             return redirect()->route('riwayat.index')
                 ->with('error', 'Pesanan ini tidak dapat dibayar saat ini.');
         }
@@ -125,7 +126,6 @@ class RiwayatPesananController extends Controller
                 ->with('error', 'Gagal menghubungi Midtrans. Periksa konfigurasi atau coba lagi.');
         }
 
-        // Satu pesanan boleh punya beberapa transaksi (bayar ulang)
         Transaksi::create([
             'id_pesanan' => $pesanan->id_pesanan,
             'order_id_midtrans' => $orderId,
@@ -178,7 +178,8 @@ class RiwayatPesananController extends Controller
             }
         }
 
-        return response()->json(['status' => $pesanan->fresh()->status_pesanan]);
+        return response()->json(['status' => $pesanan->fresh()
+            ->status_pesanan]);
     }
 
     private function konfigMidtrans(): array
