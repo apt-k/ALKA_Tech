@@ -11,6 +11,18 @@ class Transaksi extends Model
 {
     public const STATUS_LUNAS = ['settlement', 'capture', 'berhasil'];
 
+    /**
+     * Kelompok status yang digunakan oleh filter pengelolaan transaksi.
+     * Kunci array ini harus sama dengan nilai pada select di view admin.
+     */
+    public const KELOMPOK_STATUS = [
+        'berhasil' => self::STATUS_LUNAS,
+        'menunggu' => ['pending'],
+        'gagal' => ['deny', 'failure'],
+        'kedaluwarsa' => ['expire'],
+        'dibatalkan' => ['cancel'],
+    ];
+
     protected $table = 'transaksi';
     protected $primaryKey = 'id_transaksi';
 
@@ -34,6 +46,51 @@ class Transaksi extends Model
     public function pesanan(): BelongsTo
     {
         return $this->belongsTo(Pesanan::class, 'id_pesanan', 'id_pesanan');
+    }
+
+    /**
+     * Mengubah status Midtrans menjadi label dan kelas CSS yang dipakai admin.
+     */
+    public static function labelStatusDari(?string $status): array
+    {
+        return match (strtolower((string) $status)) {
+            'settlement', 'capture', 'berhasil' => ['Berhasil', 'tx-ok'],
+            'pending' => ['Menunggu', 'tx-warn'],
+            'expire' => ['Kedaluwarsa', 'tx-bad'],
+            'cancel' => ['Dibatalkan', 'tx-gray'],
+            'deny', 'failure' => ['Gagal', 'tx-bad'],
+            default => [ucfirst((string) $status ?: 'Tidak diketahui'), 'tx-gray'],
+        };
+    }
+
+    /**
+     * Mengubah payment type Midtrans menjadi badge singkat dan nama metode.
+     */
+    public static function labelMetode(?string $metode): array
+    {
+        $kunci = strtolower(trim((string) $metode));
+
+        return match (true) {
+            str_contains($kunci, 'credit_card') || str_contains($kunci, 'card')
+                => ['CARD', 'Kartu Kredit'],
+            $kunci === 'qris' => ['QRIS', 'QRIS'],
+            $kunci === 'gopay' => ['GOPAY', 'GoPay'],
+            $kunci === 'shopeepay' => ['SPAY', 'ShopeePay'],
+            str_contains($kunci, 'bank_transfer') || str_ends_with($kunci, '_va')
+                => ['VA', 'Virtual Account'],
+            $kunci === 'cstore' => ['CS', 'Convenience Store'],
+            $kunci === 'akulaku' => ['AKU', 'Akulaku'],
+            $kunci === '' => ['-', 'Belum dipilih'],
+            default => [strtoupper($kunci), ucwords(str_replace('_', ' ', $kunci))],
+        };
+    }
+
+    /**
+     * Kode transaksi yang aman ditampilkan ketika order ID Midtrans tersedia.
+     */
+    public function kodeTransaksi(): string
+    {
+        return $this->order_id_midtrans ?: 'TRX-' . str_pad((string) $this->getKey(), 6, '0', STR_PAD_LEFT);
     }
 
     /**
