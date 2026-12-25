@@ -29,7 +29,10 @@
 
         <nav class="nav" id="nav">
             <a href="{{ route('katalog.index') }}" class="{{ request()->routeIs('katalog.*', 'kustomisasi.*') ? 'on' : '' }}">Katalog Produk</a>
-            <a href="#">Tentang Usaha</a>
+            <a href="{{ route('tentang-usaha.index') }}"
+                class="{{ request()->routeIs('tentang-usaha.*') ? 'on' : '' }}">
+                    Tentang Usaha
+            </a>
             <a href="{{ route('riwayat.index') }}">Riwayat Pesanan</a>
         </nav>
 
@@ -72,7 +75,10 @@
     <div class="wrap foot">
         <div><b>ALKA Tech</b> &middot; Spesialis Mebel Aluminium &amp; Kaca Berkualitas</div>
         <div class="foot-r">
-            <a href="#"><i class="bi bi-shop"></i> Kontak &amp; lokasi usaha</a>
+            <a href="{{ route('tentang-usaha.index') }}#kontak-usaha">
+                <i class="bi bi-shop"></i>
+                Kontak &amp; lokasi usaha
+            </a>
             <span>&copy; {{ date('Y') }} ALKA Tech</span>
         </div>
     </div>

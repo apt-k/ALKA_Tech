@@ -18,7 +18,7 @@ use App\Http\Controllers\PengajuanPemesananController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\PenawaranController;
-
+use App\Http\Controllers\TentangUsahaController;
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogProdukController::class, 'tampilKatalog'])->name('katalog.index');
@@ -27,6 +27,12 @@ Route::get('/katalog/kategori/{id_kategori}', [KatalogProdukController::class, '
     ->whereNumber('id_kategori')->name('katalog.kategori');
 Route::get('/produk/{id_produk}', [ProdukController::class, 'tampilkanDetail'])
     ->whereNumber('id_produk')->name('produk.detail');
+// ---------- Halaman Tentang Usaha ----------
+
+Route::get('/tentang-usaha', [
+    TentangUsahaController::class,
+    'tampilTentangUsaha'
+])->name('tentang-usaha.index');
 
 // ---------- Login pelanggan ----------
 Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');

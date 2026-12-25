@@ -12,7 +12,7 @@ class ProdukController extends Controller
         $product = Produk::ambilDetailProduk($id_produk);
 
         if (! $product) {
-            return response()->view('detail_produk', 
+            return response()->view('detail_produk',
             ['pesan_error' => 'produk tidak tersedia'], 404);
         }
 
