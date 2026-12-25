@@ -3,13 +3,11 @@
 @section('title', 'Kustomisasi Produk')
 
 @section('content')
-
 <div class="custom-page">
     <div class="wrap">
 
         {{-- JUDUL HALAMAN --}}
         <div class="custom-heading">
-
             <div class="custom-eyebrow">
                 <span>MODUL CUSTOM</span>
                 <small>Seri Architectural Joinery 04</small>
@@ -22,9 +20,7 @@
                 Pengajuan berikut akan disimpan untuk ditinjau admin.
                 Harga akhir akan ditentukan melalui penawaran.
             </p>
-
         </div>
-
 
         {{-- FORM UTAMA --}}
         <form
@@ -32,7 +28,6 @@
             method="POST"
             id="customForm"
         >
-
             @csrf
 
             <div class="custom-layout">
@@ -44,7 +39,6 @@
 
                         {{-- INFORMASI PRODUK --}}
                         <div class="custom-product-heading">
-
                             <div>
                                 <h2>{{ $produk->nama_produk }}</h2>
 
@@ -58,9 +52,7 @@
                                 <i class="bi bi-patch-check"></i>
                                 Custom Fit
                             </span>
-
                         </div>
-
 
                         {{-- FOTO PRODUK --}}
                         <div class="custom-product-image">
@@ -81,7 +73,6 @@
 
                             @endif
 
-
                             <div class="custom-image-tags">
 
                                 <span>Tampak Produk</span>
@@ -93,23 +84,26 @@
                             </div>
 
                             <div class="custom-image-size">
+
                                 <i class="bi bi-arrows-angle-expand"></i>
+
                                 <span id="imageSize">
                                     120 x 50 x 180 cm
                                 </span>
+
                             </div>
 
                         </div>
 
-
                         {{-- INFORMASI FOTO --}}
                         <div class="custom-image-note">
+
                             <i class="bi bi-info-circle"></i>
 
                             Klik pilihan untuk mencoba alternatif
                             pada konfigurasi produk.
-                        </div>
 
+                        </div>
 
                         {{-- PILIHAN UKURAN --}}
                         <div class="custom-section">
@@ -124,7 +118,6 @@
                                 <small>Standar presisi ruang</small>
 
                             </div>
-
 
                             <div class="custom-choice-grid">
 
@@ -144,7 +137,6 @@
 
                                 </label>
 
-
                                 <label class="custom-choice">
 
                                     <input
@@ -159,7 +151,6 @@
                                     </span>
 
                                 </label>
-
 
                                 <label class="custom-choice">
 
@@ -177,7 +168,6 @@
                                 </label>
 
                             </div>
-
 
                             {{-- INPUT UKURAN CUSTOM --}}
                             <div
@@ -204,13 +194,14 @@
                                 </small>
 
                                 @error('ukuran_custom')
-                                    <span class="custom-error">{{ $message }}</span>
+                                    <span class="custom-error">
+                                        {{ $message }}
+                                    </span>
                                 @enderror
 
                             </div>
 
                         </div>
-
 
                         {{-- MODEL PINTU --}}
                         <div class="custom-section">
@@ -225,7 +216,6 @@
                                 <small>Sistem buka-tutup</small>
 
                             </div>
-
 
                             <div class="custom-model-grid">
 
@@ -245,7 +235,6 @@
 
                                 </label>
 
-
                                 <label class="custom-choice">
 
                                     <input
@@ -260,7 +249,6 @@
                                     </span>
 
                                 </label>
-
 
                                 <label class="custom-choice">
 
@@ -281,7 +269,6 @@
 
                         </div>
 
-
                         {{-- WARNA FINISH --}}
                         <div class="custom-section">
 
@@ -297,7 +284,6 @@
                                 </small>
 
                             </div>
-
 
                             <div class="custom-color-grid">
 
@@ -322,7 +308,6 @@
 
                                 </label>
 
-
                                 <label class="custom-choice">
 
                                     <input
@@ -342,7 +327,6 @@
                                     </span>
 
                                 </label>
-
 
                                 <label class="custom-choice">
 
@@ -368,7 +352,6 @@
 
                         </div>
 
-
                         {{-- CATATAN TAMBAHAN --}}
                         <div class="custom-section">
 
@@ -392,13 +375,14 @@
                             >{{ old('keterangan') }}</textarea>
 
                             @error('keterangan')
-                                <span class="custom-error">{{ $message }}</span>
+                                <span class="custom-error">
+                                    {{ $message }}
+                                </span>
                             @enderror
 
                         </div>
 
                     </div>
-
 
                     {{-- RINGKASAN PENGAJUAN --}}
                     <div class="custom-summary-card">
@@ -416,55 +400,59 @@
 
                         </div>
 
-
                         <div class="custom-summary-content">
 
                             <div class="custom-summary-row">
+
                                 <span>Item:</span>
 
                                 <strong>
                                     {{ $produk->nama_produk }} · 1 unit
                                 </strong>
+
                             </div>
 
-
                             <div class="custom-summary-row">
+
                                 <span>Dimensi:</span>
 
                                 <strong id="summarySize">
                                     120 x 50 x 180 cm
                                 </strong>
+
                             </div>
 
-
                             <div class="custom-summary-row">
+
                                 <span>Model Pintu:</span>
 
                                 <strong id="summaryModel">
                                     Pintu Geser
                                 </strong>
+
                             </div>
 
-
                             <div class="custom-summary-row">
+
                                 <span>Finishing:</span>
 
                                 <strong id="summaryColor">
                                     Silver
                                 </strong>
+
                             </div>
 
-
                             <div class="custom-summary-row summary-note">
+
                                 <span>Spesifikasi Catatan:</span>
 
                                 <strong id="summaryNote">
                                     Tidak ada
                                 </strong>
+
                             </div>
 
                         </div>
-
 
                         {{-- INFORMASI HARGA --}}
                         <div class="custom-price-info">
@@ -487,7 +475,6 @@
                             </div>
 
                         </div>
-
 
                         {{-- TOMBOL --}}
                         <div class="custom-action">
@@ -513,7 +500,6 @@
 
                 </div>
 
-
                 {{-- KOLOM KANAN --}}
                 <aside class="custom-right">
 
@@ -531,7 +517,6 @@
                             </p>
 
                         </div>
-
 
                         {{-- NAMA --}}
                         <div class="custom-form-group">
@@ -556,11 +541,12 @@
                             </div>
 
                             @error('nama_penerima')
-                                <span class="custom-error">{{ $message }}</span>
+                                <span class="custom-error">
+                                    {{ $message }}
+                                </span>
                             @enderror
 
                         </div>
-
 
                         {{-- NOMOR TELEPON --}}
                         <div class="custom-form-group">
@@ -585,39 +571,17 @@
                             </div>
 
                             @error('no_hp')
-                                <span class="custom-error">{{ $message }}</span>
+                                <span class="custom-error">
+                                    {{ $message }}
+                                </span>
                             @enderror
 
                         </div>
 
-
-                        {{-- ALAMAT --}}
-                        <div class="custom-form-group">
-
-                            <label for="alamatPengiriman">
-                                Alamat Pengiriman & Pemasangan
-                            </label>
-
-                            <div class="custom-input-wrap custom-textarea-wrap">
-
-                                <textarea
-                                    id="alamatPengiriman"
-                                    name="alamat"
-                                    rows="3"
-                                    placeholder="Masukkan alamat lengkap"
-                                    required
-                                >{{ old('alamat', $customer->alamat) }}</textarea>
-
-                                <i class="bi bi-geo-alt"></i>
-
-                            </div>
-
-                            @error('alamat')
-                                <span class="custom-error">{{ $message }}</span>
-                            @enderror
-
-                        </div>
-
+                        {{-- ALAMAT DAN PENCARIAN LOKASI --}}
+                        @include('components.ongkir', [
+                            'jenis' => 'kustom'
+                        ])
 
                         {{-- ESTIMASI ONGKIR --}}
                         <div class="custom-shipping-card">
@@ -629,22 +593,26 @@
                                     Estimasi ongkir
                                 </span>
 
-                                <strong>Rp 30.000</strong>
+                                <strong data-ongkir-nominal>
+                                    Belum dihitung
+                                </strong>
 
                             </div>
 
                             <div class="shipping-description">
 
                                 <em>
-                                    *Ongkir naik setiap 10km dari titik toko
+                                    Rp30.000 untuk 5 km pertama,
+                                    tambahan Rp5.000 setiap 2 km berikutnya.
                                 </em>
 
-                                <span>Radius ≤ 10 km</span>
+                                <span data-ongkir-jarak>
+                                    Jarak belum dihitung
+                                </span>
 
                             </div>
 
                         </div>
-
 
                         {{-- INFORMASI --}}
                         <div class="custom-data-note">
@@ -655,27 +623,29 @@
 
                         </div>
 
-
                         {{-- GARANSI --}}
                         <div class="custom-benefits">
 
                             <div>
+
                                 <i class="bi bi-tools"></i>
 
                                 <span>
                                     <strong>Fabrikasi Sendiri</strong>
                                     <small>Presisi bengkel</small>
                                 </span>
+
                             </div>
 
-
                             <div>
+
                                 <i class="bi bi-building-check"></i>
 
                                 <span>
                                     <strong>Garansi Rangka</strong>
                                     <small>Anti karat & rayap</small>
                                 </span>
+
                             </div>
 
                         </div>
@@ -690,12 +660,14 @@
 
     </div>
 </div>
-
 @endsection
 
 
 {{-- JAVASCRIPT --}}
 @push('scripts')
+
+{{-- JAVASCRIPT PERHITUNGAN ONGKIR --}}
+<script src="{{ asset('js/ongkir.js') }}" defer></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -722,8 +694,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const imageSize = document.getElementById('imageSize');
     const imageColor = document.getElementById('imageColor');
-    const selectedColor = document.getElementById('selectedColor');
 
+    const selectedColor = document.getElementById('selectedColor');
     const noteInput = document.getElementById('customNote');
 
 
@@ -748,6 +720,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         summarySize.textContent = ukuran;
         imageSize.textContent = ukuran;
+
     }
 
 
@@ -759,6 +732,7 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
         summaryModel.textContent = selected.value;
+
     }
 
 
@@ -779,6 +753,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         selectedColor.textContent = labelWarna;
+
     }
 
 
@@ -787,6 +762,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         summaryNote.textContent =
             noteInput.value.trim() || 'Tidak ada';
+
     }
 
 
@@ -796,7 +772,6 @@ document.addEventListener('DOMContentLoaded', function () {
         radio.addEventListener('change', updateSize);
 
     });
-
 
     customSizeInput.addEventListener('input', updateSize);
 

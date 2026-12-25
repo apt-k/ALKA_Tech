@@ -101,6 +101,7 @@
         @csrf
 
         <div class="checkout-layout">
+
             {{-- KOLOM KIRI --}}
             <div class="checkout-left">
 
@@ -156,7 +157,9 @@
                         </div>
 
                         @error('nama_penerima')
-                            <small class="checkout-error-text">{{ $message }}</small>
+                            <small class="checkout-error-text">
+                                {{ $message }}
+                            </small>
                         @enderror
 
                     </div>
@@ -192,45 +195,18 @@
                         </div>
 
                         @error('no_hp')
-                            <small class="checkout-error-text">{{ $message }}</small>
+                            <small class="checkout-error-text">
+                                {{ $message }}
+                            </small>
                         @enderror
 
                     </div>
 
 
-                    {{-- ALAMAT --}}
-                    <div class="checkout-field">
-
-                        <div class="checkout-label-row">
-
-                            <label for="alamat">
-                                Alamat Pengiriman & Titik Pasang
-                            </label>
-
-                            <small>Lengkap dengan patokan</small>
-
-                        </div>
-
-                        <div class="checkout-input-wrap checkout-textarea-wrap">
-
-                            <i class="bi bi-geo-alt"></i>
-
-                            <textarea
-                                name="alamat"
-                                id="alamat"
-                                rows="4"
-                                maxlength="2000"
-                                placeholder="Masukkan alamat lengkap pengiriman dan pemasangan"
-                                required
-                            >{{ old('alamat', $customer->alamat) }}</textarea>
-
-                        </div>
-
-                        @error('alamat')
-                            <small class="checkout-error-text">{{ $message }}</small>
-                        @enderror
-
-                    </div>
+                    {{-- ALAMAT DAN PENCARIAN LOKASI --}}
+                    @include('components.ongkir', [
+                        'jenis' => 'standar'
+                    ])
 
 
                     {{-- ONGKIR --}}
@@ -241,11 +217,24 @@
                             <i class="bi bi-geo-alt"></i>
 
                             <div>
-                                <h3>Ongkos kirim: {{ $rupiah($ongkir) }}</h3>
+
+                                <h3>
+                                    Ongkos kirim:
+
+                                    <span data-ongkir-nominal>
+                                        Belum dihitung
+                                    </span>
+                                </h3>
+
+                                <p data-ongkir-jarak>
+                                    Jarak belum dihitung
+                                </p>
 
                                 <p>
-                                    *Ongkir naik setiap 10 km dari titik toko
+                                    Rp30.000 untuk 5 km pertama.
+                                    Tambahan Rp5.000 setiap 2 km berikutnya.
                                 </p>
+
                             </div>
 
                         </div>
@@ -412,30 +401,48 @@
                     <div class="summary-calculation">
 
                         <div class="summary-row">
+
                             <span>
                                 Subtotal Produk ({{ $totalUnit }} unit)
                             </span>
 
-                            <strong>{{ $rupiah($subtotal) }}</strong>
+                            <strong>
+                                {{ $rupiah($subtotal) }}
+                            </strong>
+
                         </div>
 
 
                         <div class="summary-row">
+
                             <span>
-                                Ongkos Kirim Standar
+
+                                Ongkos Kirim
+
                                 <i
                                     class="bi bi-question-circle"
-                                    title="Estimasi ongkir standar."
+                                    title="Ongkir berdasarkan jarak pengiriman."
                                 ></i>
+
                             </span>
 
-                            <strong>{{ $rupiah($ongkir) }}</strong>
+                            <strong data-ongkir-nominal>
+                                Belum dihitung
+                            </strong>
+
                         </div>
 
 
                         <div class="summary-row">
-                            <span>Biaya Proteksi & Packing Kayu</span>
-                            <strong class="free-price">Gratis</strong>
+
+                            <span>
+                                Biaya Proteksi & Packing Kayu
+                            </span>
+
+                            <strong class="free-price">
+                                Gratis
+                            </strong>
+
                         </div>
 
                     </div>
@@ -454,8 +461,11 @@
 
                         </div>
 
-                        <strong>
-                            {{ $rupiah($totalPembayaran) }}
+                        <strong
+                            data-ongkir-total
+                            data-subtotal="{{ $subtotal }}"
+                        >
+                            —
                         </strong>
 
                     </div>
@@ -535,6 +545,9 @@
 
 
 @push('scripts')
+
+{{-- Script pencarian lokasi dan perhitungan ongkir --}}
+<script src="{{ asset('js/ongkir.js') }}" defer></script>
 
 <script>
 document.getElementById('checkoutForm').addEventListener('submit', function () {

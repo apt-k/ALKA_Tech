@@ -19,6 +19,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\PenawaranController;
 use App\Http\Controllers\TentangUsahaController;
+use App\Http\Controllers\OngkirController;
 
 Route::redirect('/', '/katalog');
 Route::get('/katalog', [KatalogProdukController::class, 'tampilKatalog'])->name('katalog.index');
@@ -57,6 +58,22 @@ Route::middleware('auth:customer')->group(function () {
     // Pengajuan Pemesanan
     Route::get('/pengajuan-pemesanan', [PengajuanPemesananController::class, 'index'])->name('pengajuan.index');
     Route::post('/pengajuan-pemesanan', [PengajuanPemesananController::class, 'store'])->name('pengajuan.store');
+
+    // Mencari lokasi berdasarkan alamat pelanggan
+    Route::post('/ongkir/cari', [
+    OngkirController::class,
+    'cari'
+    ])
+        ->middleware('throttle:10,1')
+        ->name('ongkir.cari');
+
+    // Menghitung ongkos kirim
+    Route::post('/ongkir/hitung', [
+        OngkirController::class,
+        'hitung'
+    ])
+        ->middleware('throttle:10,1')
+        ->name('ongkir.hitung');
 
     // Riwayat Pesanan
     Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'tampilRiwayat'])->name('riwayat.index');

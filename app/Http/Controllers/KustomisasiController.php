@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Produk;
 use App\Models\Kustomisasi;
 use App\Models\Pesanan;
+use App\Service\OngkirService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -42,11 +43,11 @@ class KustomisasiController extends Controller
                 'max:20'
             ],
 
-            'alamat' => [
-                'required',
-                'string',
-                'max:1000'
-            ],
+            // Validasi alamat dan titik pengiriman
+            ...OngkirService::aturanAlamat(
+                1000,
+                true
+            ),
 
             'opsi_ukuran' => [
                 'required',
@@ -84,12 +85,33 @@ class KustomisasiController extends Controller
             ? trim($data['ukuran_custom'])
             : $data['opsi_ukuran'];
 
+        // Mengambil layanan perhitungan ongkir
+        $ongkirService = app(OngkirService::class);
+
+        // Mengambil hasil estimasi ongkir yang telah dihitung
+        $estimasi = $ongkirService->ambilEstimasi(
+            (string) $customerId,
+            $data['alamat'],
+            $data['titik_kirim']
+        );
+
+        // Mengambil nominal ongkir
+        $ongkir = (int) $estimasi['ongkir'];
+
+        // Menggabungkan alamat dengan titik lokasi pengiriman
+        $alamatPesanan = $ongkirService->alamatDenganTitik(
+            $data['alamat'],
+            $estimasi['titik_kirim']
+        );
+
         // Menyimpan kustomisasi dan pesanan dalam satu transaksi
         DB::transaction(function () use (
             $data,
             $produk,
             $customerId,
-            $ukuran
+            $ukuran,
+            $ongkir,
+            $alamatPesanan
         ) {
             $kustomisasi = Kustomisasi::create([
                 'id_customer' => $customerId,
@@ -107,10 +129,13 @@ class KustomisasiController extends Controller
                 'tanggal_pesanan' => now(),
                 'jenis_pesanan' => 'Kustom',
                 'status_pesanan' => 'Menunggu Penawaran',
+
                 'total_harga' => null,
+                'ongkir' => $ongkir,
+
                 'nama_penerima' => $data['nama_penerima'],
                 'no_hp' => $data['no_hp'],
-                'alamat' => $data['alamat'],
+                'alamat' => $alamatPesanan,
             ]);
         });
 

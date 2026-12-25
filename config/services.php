@@ -48,4 +48,7 @@ return [
     'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
     ],
 
+    'openrouteservice' => [
+    'key' => env('OPENROUTESERVICE_API_KEY'),
+    ],
 ];

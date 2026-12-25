@@ -6,6 +6,7 @@ use App\Models\Keranjang;
 use App\Models\Pesanan;
 use App\Models\DetailPesanan;
 use App\Models\Transaksi;
+use App\Service\OngkirService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +15,6 @@ use Midtrans\Snap;
 
 class PengajuanPemesananController extends Controller
 {
-    private const ONGKIR = 30000;
 
     // Menampilkan halaman pengajuan pemesanan
     public function index()
@@ -22,7 +22,10 @@ class PengajuanPemesananController extends Controller
         $customer = Auth::guard('customer')->user();
 
         $items = Keranjang::with('produk')
-            ->where('id_customer', $customer->id_customer)
+            ->where(
+                'id_customer',
+                $customer->id_customer
+            )
             ->orderBy('id_keranjang')
             ->get()
             ->filter(fn ($item) => $item->produk)
@@ -31,27 +34,37 @@ class PengajuanPemesananController extends Controller
         if ($items->isEmpty()) {
             return redirect()
                 ->route('keranjang.index')
-                ->with('error', 'Keranjang kamu masih kosong.');
+                ->with(
+                    'error',
+                    'Keranjang kamu masih kosong.'
+                );
         }
 
         $totalUnit = $items->sum('jumlah');
 
-        $subtotal = (int) $items->sum(function ($item) {
-            return (int) round((float) $item->produk->harga)
-                * (int) $item->jumlah;
-        });
+        $subtotal = (int) $items->sum(
+            function ($item) {
+                return (int) round(
+                    (float) $item->produk->harga
+                ) * (int) $item->jumlah;
+            }
+        );
 
-        $ongkir = self::ONGKIR;
-        $totalPembayaran = $subtotal + $ongkir;
+        // Ongkir belum diketahui sebelum lokasi dihitung
+        $ongkir = null;
+        $totalPembayaran = null;
 
-        return view('pengajuan-pemesanan.index', compact(
-            'customer',
-            'items',
-            'totalUnit',
-            'subtotal',
-            'ongkir',
-            'totalPembayaran'
-        ));
+        return view(
+            'pengajuan-pemesanan.index',
+            compact(
+                'customer',
+                'items',
+                'totalUnit',
+                'subtotal',
+                'ongkir',
+                'totalPembayaran'
+            )
+        );
     }
 
 
@@ -62,20 +75,19 @@ class PengajuanPemesananController extends Controller
             'nama_penerima' => [
                 'required',
                 'string',
-                'max:100'
+                'max:100',
             ],
 
             'no_hp' => [
                 'required',
                 'string',
-                'max:20'
+                'max:20',
             ],
 
-            'alamat' => [
-                'required',
-                'string',
-                'max:2000'
-            ],
+            ...OngkirService::aturanAlamat(
+                2000,
+                true
+            ),
         ]);
 
         $serverKey = config('services.midtrans.server_key');
@@ -92,6 +104,24 @@ class PengajuanPemesananController extends Controller
 
         $customer = Auth::guard('customer')->user();
 
+        // Mengambil ongkos kirim berdasarkan
+        // alamat dan lokasi hasil pencarian
+        $ongkirService = app(OngkirService::class);
+
+        $estimasi = $ongkirService->ambilEstimasi(
+            (string) $customer->id_customer,
+            $data
+        );
+
+        $ongkir = (int) $estimasi['ongkir'];
+
+        // Menggabungkan alamat lengkap, wilayah,
+        // kode pos dan lokasi pengiriman
+        $alamatPesanan = $ongkirService->alamatLengkap(
+            $data,
+            $estimasi
+        );
+
         // Konfigurasi Midtrans
         Config::$serverKey = $serverKey;
         Config::$isProduction = $isProduction;
@@ -104,7 +134,9 @@ class PengajuanPemesananController extends Controller
                 $data,
                 $customer,
                 $clientKey,
-                $isProduction
+                $isProduction,
+                $ongkir,
+                $alamatPesanan
             ) {
 
                 // Ambil ulang data keranjang dari database
@@ -124,7 +156,6 @@ class PengajuanPemesananController extends Controller
                         * (int) $item->jumlah;
                 });
 
-                $ongkir = self::ONGKIR;
                 $total = $subtotal + $ongkir;
 
                 // Membuat data pesanan
@@ -135,10 +166,13 @@ class PengajuanPemesananController extends Controller
                     'tanggal_pesanan' => now(),
                     'jenis_pesanan' => 'Standar',
                     'status_pesanan' => 'Menunggu Pembayaran',
-                    'total_harga' => $total,
+
+                    'total_harga' => $subtotal,
+                    'ongkir' => $ongkir,
+
                     'nama_penerima' => $data['nama_penerima'],
                     'no_hp' => $data['no_hp'],
-                    'alamat' => $data['alamat'],
+                    'alamat' => $alamatPesanan,
                 ]);
 
                 $itemDetails = [];
@@ -147,7 +181,6 @@ class PengajuanPemesananController extends Controller
                 foreach ($items as $item) {
 
                     $produk = $item->produk;
-
                     $harga = (int) round((float) $produk->harga);
                     $jumlah = (int) $item->jumlah;
 
@@ -283,6 +316,7 @@ class PengajuanPemesananController extends Controller
         }
 
         $status = $request->input('transaction_status');
+
         $fraudStatus = strtolower(
             (string) $request->input('fraud_status', '')
         );
@@ -294,40 +328,58 @@ class PengajuanPemesananController extends Controller
             $fraudStatus
         ) {
 
+            // Mengambil status transaksi terbaru dari database
+            $transaksi = Transaksi::whereKey(
+                $transaksi->id_transaksi
+            )
+                ->lockForUpdate()
+                ->first();
+
+            if (! $transaksi) {
+                return;
+            }
+
+            // Mencegah transaksi settlement tertimpa
+            // oleh notifikasi pembayaran lama.
+            if (
+                $transaksi->status_pembayaran === 'settlement'
+                && in_array(
+                    $status,
+                    ['pending', 'expire', 'cancel', 'deny', 'failure'],
+                    true
+                )
+            ) {
+                return;
+            }
+
+            // Memperbarui status transaksi pembayaran
             $transaksi->update([
                 'metode_pembayaran' => $request->input('payment_type'),
                 'status_pembayaran' => $status,
             ]);
 
-            $pesanan = $transaksi->pesanan;
-
-            if (! $pesanan) {
-                return;
-            }
-
+            // Mengubah status pesanan hanya jika pembayaran berhasil
             if (
                 in_array($status, ['settlement', 'capture'])
                 && ($fraudStatus === '' || $fraudStatus === 'accept')
             ) {
 
-                $pesanan->update([
-                    'status_pesanan' => 'Sudah Dibayar',
-                ]);
-
-            } elseif ($status === 'pending') {
-
-                $pesanan->update([
-                    'status_pesanan' => 'Menunggu Pembayaran',
-                ]);
-
-            } elseif (
-                in_array($status, ['cancel', 'expire', 'deny'])
-            ) {
-
-                $pesanan->update([
-                    'status_pesanan' => 'Dibatalkan',
-                ]);
+                Pesanan::where(
+                    'id_pesanan',
+                    $transaksi->id_pesanan
+                )
+                    ->where(
+                        'status_pesanan',
+                        'Menunggu Pembayaran'
+                    )
+                    ->update([
+                        'status_pesanan' => 'Sudah Dibayar',
+                    ]);
             }
+
+            // Jika pembayaran pending, gagal, dibatalkan oleh Midtrans,
+            // atau kedaluwarsa, status pesanan tidak diubah.
+            // Pelanggan tetap dapat melakukan pembayaran kembali.
         });
 
         return response()->json([
