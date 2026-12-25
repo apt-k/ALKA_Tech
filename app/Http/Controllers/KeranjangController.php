@@ -21,8 +21,6 @@ class KeranjangController extends Controller
 
         return view('keranjang.index', compact('items'));
     }
-
-    /** Menambahkan produk ke keranjang. Produk yang sama akan menambah jumlah. */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -38,7 +36,6 @@ class KeranjangController extends Controller
             'id_produk' => $produk->id_produk,
         ]);
 
-        // Batas maksimal 10 unit untuk satu produk di keranjang.
         $jumlahSaatIni = $item->exists ? (int) $item->jumlah : 0;
         $item->jumlah = min(10, $jumlahSaatIni + (int) $data['jumlah']);
         $item->save();
@@ -47,7 +44,6 @@ class KeranjangController extends Controller
             ->with('success', '"' . $produk->nama_produk . '" berhasil ditambahkan ke keranjang.');
     }
 
-    /** Memperbarui jumlah item. Item dibatasi hanya untuk pemilik keranjang. */
     public function update(Request $request, string $id)
     {
         $data = $request->validate([
@@ -64,7 +60,6 @@ class KeranjangController extends Controller
             ->with('success', 'Jumlah produk berhasil diperbarui.');
     }
 
-    /** Menghapus item dari keranjang pelanggan yang sedang login. */
     public function destroy(string $id)
     {
         $item = Keranjang::where('id_customer', Auth::guard('customer')->id())

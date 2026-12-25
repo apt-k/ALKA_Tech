@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProdukController as AdminProdukController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\PesananController;
+use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\KatalogProdukController;
 use App\Http\Controllers\KeranjangController;
@@ -83,6 +84,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('produk', AdminProdukController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
         
+        // Pengelolaan Data Pelanggan (ALK-011)
+        Route::get('/pelanggan', [PelangganController::class, 'tampilPelanggan'])->name('pelanggan.index');
+        Route::get('/pelanggan/ekspor', [PelangganController::class, 'eksporCsv'])->name('pelanggan.ekspor');
+        Route::get('/pelanggan/{id_customer}', [PelangganController::class, 'tampilDetail'])
+            ->whereNumber('id_customer')->name('pelanggan.show');
+        Route::patch('/pelanggan/{id_customer}/status', [PelangganController::class, 'ubahStatus'])
+            ->whereNumber('id_customer')->name('pelanggan.status');
+        Route::delete('/pelanggan/{id_customer}', [PelangganController::class, 'hapusPelanggan'])
+            ->whereNumber('id_customer')->name('pelanggan.destroy');
+
         // Pengelolaan Pesanan
         Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
         Route::get('/pesanan/{id_pesanan}', [PesananController::class, 'show'])->whereNumber('id_pesanan')->name('pesanan.show');

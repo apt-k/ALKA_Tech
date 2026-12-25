@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Customer;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -17,7 +17,6 @@ class CustomerAuthController extends Controller
         }
 
         return view('auth.login', [
-            // Tombol "Lanjutkan pengajuan kustom" tampil bila pengguna datang dari alur kustomisasi
             'untukKustom' => str_contains((string) session('url.intended'), '/kustomisasi'),
         ]);
     }
@@ -43,18 +42,22 @@ class CustomerAuthController extends Controller
             return redirect()->route('login')->with('error', 'Akun Google tidak menyediakan alamat email.');
         }
 
-        // Cocokkan lewat google_id, atau email (untuk akun yang sudah ada tetapi belum terhubung)
         $customer = Customer::where('google_id', $google->getId())
             ->orWhere('email', $email)
             ->first();
 
         if ($customer) {
+            if ($customer->status_akun === 'Nonaktif') {
+                return redirect()->route('login')->with('error', 'Akun Anda telah dinonaktifkan. Silakan hubungi admin ALKA Tech.');
+            }
+
             $customer->update(['google_id' => $google->getId()]);
         } else {
             $customer = Customer::create([
                 'nama_customer' => $google->getName() ?: $email,
                 'email' => $email,
                 'google_id' => $google->getId(),
+                'status_akun' => 'Aktif',
             ]);
         }
 

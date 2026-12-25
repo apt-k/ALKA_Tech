@@ -56,15 +56,14 @@
                 <div class="cart-item-list">
                     @foreach ($items as $item)
                         @if ($item->produk)
-                            @php
-                                $produk = $item->produk;
+                            @php $produk = $item->produk;
                                 $spesifikasi = collect([$produk->ukuran, $produk->model, $produk->warna])
                                     ->filter(fn ($value) => filled($value))
                                     ->implode(' · ');
                             @endphp
 
                             <article class="cart-item">
-                                <a href="{{ route('katalog.index', $produk->id_produk) }}" class="cart-product-image" aria-label="Lihat {{ $produk->nama_produk }}">
+                                <a href="{{ route('produk.detail', ['id_produk' => $produk->id_produk]) }}" class="cart-product-image" aria-label="Lihat {{ $produk->nama_produk }}">
                                     @if ($produk->foto_url)
                                         <img src="{{ $produk->foto_url }}" alt="{{ $produk->nama_produk }}">
                                     @else
@@ -76,7 +75,9 @@
                                 <div class="cart-product-info">
                                     <span class="cart-product-category">{{ $produk->kategori->nama_kategori ?? 'Produk ALKA' }}</span>
                                     <h3>
-                                        <a href="{{ route('katalog.index', $produk->id_produk) }}">{{ $produk->nama_produk }}</a>
+                                       <h3>
+                                            <a href="{{ route('produk.detail', ['id_produk' => $produk->id_produk]) }}">{{ $produk->nama_produk }}</a>
+                                        </h3>
                                     </h3>
                                     <p>{{ $spesifikasi !== '' ? $spesifikasi : 'Spesifikasi produk dapat dikonfirmasi kepada tim ALKA Tech.' }}</p>
                                 </div>

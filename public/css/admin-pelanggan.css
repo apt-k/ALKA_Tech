@@ -1,0 +1,336 @@
+/* Toolbar filter & pencarian */
+.pl-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.pl-toolbar .search {
+    flex: 1;
+    min-width: 240px;
+    background: #f1f4fa;
+    border: 1px solid #e5eaf4;
+}
+.pl-toolbar .search i {
+    color: #6b7280;
+}
+.pl-toolbar .select {
+    background: #f1f4fa;
+    border: 1px solid #e5eaf4;
+    color: #1f2937;
+    font-weight: 500;
+    cursor: pointer;
+    min-width: 170px;
+}
+.pl-export {
+    background: #f1f4fa;
+    border: 1px solid #e5eaf4;
+    color: #111827;
+    font-weight: 600;
+    padding: 10px 16px;
+}
+.pl-export:hover {
+    background: #e5eaf4;
+}
+
+/* Tabel & Avatar Pelanggan */
+.pl-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+.pl-name {
+    font-weight: 600;
+    color: #111827;
+    display: block;
+}
+.pl-code {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+.pl-phone {
+    white-space: nowrap;
+    color: #1f2937;
+}
+.pl-date {
+    white-space: nowrap;
+    color: #4b5563;
+}
+
+/* Badge Status Akun */
+.pl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.pl-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.pl-badge-aktif {
+    background: #dcfce7;
+    color: #15803d;
+}
+.pl-badge-aktif::before {
+    background: #16a34a;
+}
+.pl-badge-nonaktif {
+    background: #eef2f6;
+    color: #475569;
+}
+.pl-badge-nonaktif::before {
+    background: #64748b;
+}
+
+/* Tombol Aksi */
+.pl-acts {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.pl-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #eaf1ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .15s;
+}
+.pl-btn-detail:hover {
+    background: #dbeafe;
+}
+.pl-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: #4b5563;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .15s;
+}
+.pl-icon-btn:hover {
+    background: #f1f5f9;
+}
+.pl-icon-btn.aktifkan {
+    color: #16a34a;
+}
+.pl-icon-btn.aktifkan:hover {
+    background: #dcfce7;
+}
+.pl-icon-btn.nonaktifkan {
+    color: #475569;
+}
+.pl-icon-btn.nonaktifkan:hover {
+    background: #fef3c7;
+    color: #b45309;
+}
+.pl-icon-btn.hapus:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Empty state */
+.pl-empty {
+    text-align: center;
+    padding: 52px 20px;
+    color: #6b7280;
+}
+.pl-empty i {
+    font-size: 32px;
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 10px;
+}
+.pl-empty strong {
+    display: block;
+    color: #374151;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+/* Halaman Detail Pelanggan (09 Detail Pelanggan.png) */
+.pl-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 14px 0 22px;
+    transition: .15s;
+}
+.pl-back:hover {
+    background: #f9fafb;
+}
+.pl-detail-card {
+    padding: 26px 28px;
+}
+.pl-detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eef0f4;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+.pl-detail-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+}
+.pl-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+}
+.pl-detail-item label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: #6b7280;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.pl-detail-item p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+    word-break: break-word;
+}
+.pl-detail-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #eef0f4;
+    flex-wrap: wrap;
+}
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+.btn-danger:hover {
+    background: #fecaca;
+}
+.btn-warn {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+.btn-warn:hover {
+    background: #fde68a;
+}
+.btn-success-soft {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+.btn-success-soft:hover {
+    background: #bbf7d0;
+}
+
+/* Modal Konfirmasi (Ya / Batal) */
+.pl-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+.pl-modal-backdrop.open {
+    display: flex;
+}
+.pl-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .2);
+    overflow: hidden;
+    animation: plFade .16s ease-out;
+}
+@keyframes plFade {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pl-modal-body {
+    padding: 24px 24px 20px;
+}
+.pl-modal-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+.pl-modal-ico.danger { background: #fee2e2; color: #dc2626; }
+.pl-modal-ico.warn { background: #fef3c7; color: #d97706; }
+.pl-modal-ico.ok { background: #dcfce7; color: #16a34a; }
+.pl-modal h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.pl-modal p {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.55;
+}
+.pl-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 24px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #eef0f4;
+}
+
+@media (max-width: 640px) {
+    .pl-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .pl-detail-card {
+        padding: 20px;
+    }
+}
