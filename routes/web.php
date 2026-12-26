@@ -118,8 +118,28 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('auth:admin')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Pengelolaan kategori dalam modul pengelolaan katalog
+        Route::get('/produk/kategori', [KategoriController::class, 'index'])
+            ->name('kategori.index');
+
+        Route::get('/produk/kategori/create', [KategoriController::class, 'create'])
+            ->name('kategori.create');
+
+        Route::post('/produk/kategori', [KategoriController::class, 'store'])
+            ->name('kategori.store');
+
+        Route::get('/produk/kategori/{kategori}/edit', [KategoriController::class, 'edit'])
+            ->name('kategori.edit');
+
+        Route::put('/produk/kategori/{kategori}', [KategoriController::class, 'update'])
+            ->name('kategori.update');
+
+        Route::delete('/produk/kategori/{kategori}', [KategoriController::class, 'destroy'])
+            ->name('kategori.destroy');
+
+        // Pengelolaan produk
         Route::resource('produk', AdminProdukController::class)->except('show');
-        Route::resource('kategori', KategoriController::class)->except('show');
         
         // Pengelolaan Data Pelanggan (ALK-011)
         Route::get('/pelanggan', [PelangganController::class, 'tampilPelanggan'])->name('pelanggan.index');
