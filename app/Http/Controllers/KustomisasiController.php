@@ -91,17 +91,16 @@ class KustomisasiController extends Controller
         // Mengambil hasil estimasi ongkir yang telah dihitung
         $estimasi = $ongkirService->ambilEstimasi(
             (string) $customerId,
-            $data['alamat'],
-            $data['titik_kirim']
+            $data
         );
 
         // Mengambil nominal ongkir
         $ongkir = (int) $estimasi['ongkir'];
 
         // Menggabungkan alamat dengan titik lokasi pengiriman
-        $alamatPesanan = $ongkirService->alamatDenganTitik(
-            $data['alamat'],
-            $estimasi['titik_kirim']
+        $alamatPesanan = $ongkirService->alamatLengkap(
+            $data,
+            $estimasi
         );
 
         // Menyimpan kustomisasi dan pesanan dalam satu transaksi
