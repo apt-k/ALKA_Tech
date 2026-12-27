@@ -45,16 +45,19 @@ class ProdukController extends Controller
     public function update(Request $r, Produk $produk)
     {
         $data = $this->validasi($r);
+        $fotoLama = $produk->foto;
 
         if ($r->hasFile('foto')) {
-            $this->hapusFile($produk->foto);
             $data['foto'] = $this->simpanFoto($r);
         } elseif ($r->boolean('hapus_foto')) {
-            $this->hapusFile($produk->foto);
             $data['foto'] = null;
         }
 
         $produk->update($data);
+
+        if ($r->hasFile('foto') || $r->boolean('hapus_foto')) {
+            $this->hapusFile($fotoLama);
+        }
 
         return redirect()->route('admin.produk.index')->with('success', 'Perubahan produk berhasil disimpan.');
     }
@@ -105,16 +108,31 @@ class ProdukController extends Controller
         ]))->except('foto')->all();
     }
 
-    // Sementara disimpan lokal; nanti ganti dengan upload Cloudinary (kolom foto tetap berisi URL).
     private function simpanFoto(Request $r): string
     {
-        return 'storage/' . $r->file('foto')->store('produk', 'public');
+        $disk = Storage::disk('supabase');
+        $path = $r->file('foto')->store('produk', 'supabase');
+
+        if (! $path) {
+            throw new \RuntimeException('Foto produk gagal diunggah ke Supabase Storage.');
+        }
+
+        return $disk->url($path);
     }
 
     private function hapusFile(?string $foto): void
     {
         if ($foto && Str::startsWith($foto, 'storage/')) {
             Storage::disk('public')->delete(Str::after($foto, 'storage/'));
+            return;
+        }
+
+        if ($foto && Str::startsWith($foto, 'http')) {
+            $baseUrl = rtrim(config('filesystems.disks.supabase.url'), '/') . '/';
+
+            if (Str::startsWith($foto, $baseUrl)) {
+                Storage::disk('supabase')->delete(Str::after($foto, $baseUrl));
+            }
         }
     }
 
