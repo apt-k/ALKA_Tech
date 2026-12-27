@@ -24,7 +24,8 @@ class TentangUsahaController extends Controller
                     'alamat',
                     'no_telepon',
                     'email',
-                    'link_maps'
+                    'link_maps',
+                    'informasi_tambahan',
                 ])
                 ->orderBy('id_usaha')
                 ->first();
@@ -40,8 +41,19 @@ class TentangUsahaController extends Controller
             $pesanError = 'Data usaha gagal dimuat.';
         }
 
-        // Mengambil informasi tambahan dari file JSON admin
-        $tambahan = $this->ambilDataTambahan();
+        $tambahan = Arr::only(($usaha ?? new TentangUsaha())->informasiTambahan(), [
+            'kategori_usaha',
+            'deskripsi',
+            'misi',
+            'tahun_berdiri',
+            'legalitas_entitas',
+            'kapasitas_fabrikasi',
+            'jadwal_fabrikasi',
+            'whatsapp',
+            'email_proyek',
+            'latitude',
+            'longitude',
+        ]);
 
         // Mengambil logo yang telah diunggah admin
         $logoUsaha = $this->ambilGambar('logo')
@@ -185,53 +197,6 @@ class TentangUsahaController extends Controller
             'misi',
             'pesanError'
         ));
-    }
-
-    // Mengambil data tambahan yang dikelola admin
-    private function ambilDataTambahan(): array
-    {
-        $disk = Storage::disk('local');
-
-        $path = 'tentang-usaha/informasi.json';
-
-        try {
-
-            if (!$disk->exists($path)) {
-                return [];
-            }
-
-            $data = json_decode(
-                $disk->get($path),
-                true,
-                512,
-                JSON_THROW_ON_ERROR
-            );
-
-            if (!is_array($data)) {
-                return [];
-            }
-
-            // Hanya mengambil informasi yang diperlukan pengguna
-            return Arr::only($data, [
-                'kategori_usaha',
-                'deskripsi',
-                'misi',
-                'tahun_berdiri',
-                'legalitas_entitas',
-                'kapasitas_fabrikasi',
-                'jadwal_fabrikasi',
-                'whatsapp',
-                'email_proyek',
-                'latitude',
-                'longitude'
-            ]);
-
-        } catch (\Throwable $e) {
-
-            report($e);
-
-            return [];
-        }
     }
 
     // Mengambil gambar yang diunggah melalui admin

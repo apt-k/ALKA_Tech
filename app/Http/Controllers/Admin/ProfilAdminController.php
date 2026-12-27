@@ -28,7 +28,7 @@ class ProfilAdminController extends Controller
             ? 'usaha'
             : 'akun';
 
-        $tambahan = $this->ambilDataTambahan();
+        $tambahan = ($usaha ?? new TentangUsaha())->informasiTambahan();
 
         $logoUsaha = $this->ambilGambar('logo')
             ?? asset('images/logo.png');
@@ -235,9 +235,10 @@ class ProfilAdminController extends Controller
             )
         );
 
-        // Simpan data utama ke tabel tentang_usaha
+        // Simpan informasi profil dan koordinat dalam transaksi yang sama.
         DB::transaction(function () use (
             $dataDatabase,
+            $dataTambahan,
             $admin
         ) {
 
@@ -246,6 +247,7 @@ class ProfilAdminController extends Controller
                 ->first() ?? new TentangUsaha();
 
             $usaha->fill($dataDatabase);
+            $usaha->informasi_tambahan = array_merge($usaha->informasiTambahan(), $dataTambahan);
             $usaha->id_admin = $admin->id_admin;
             $usaha->updated_at = now();
             $usaha->save();
@@ -253,28 +255,6 @@ class ProfilAdminController extends Controller
         });
 
         try {
-
-            // Simpan informasi tambahan tanpa kolom database baru
-            $tambahan = array_merge(
-                $this->ambilDataTambahan(),
-                $dataTambahan
-            );
-
-            $berhasil = Storage::disk('local')->put(
-                'tentang-usaha/informasi.json',
-                json_encode(
-                    $tambahan,
-                    JSON_PRETTY_PRINT |
-                    JSON_UNESCAPED_UNICODE |
-                    JSON_THROW_ON_ERROR
-                )
-            );
-
-            if (!$berhasil) {
-                throw new \RuntimeException(
-                    'Gagal menyimpan informasi tambahan.'
-                );
-            }
 
             // Simpan logo baru
             if ($request->hasFile('logo')) {
@@ -300,33 +280,13 @@ class ProfilAdminController extends Controller
                 ->route('admin.profil.index', ['tab' => 'usaha'])
                 ->with(
                     'error',
-                    'Data utama tersimpan, tetapi sebagian informasi tambahan atau gambar gagal diperbarui.'
+                    'Informasi usaha tersimpan, tetapi gambar gagal diperbarui.'
                 );
         }
 
         return redirect()
             ->route('admin.profil.index', ['tab' => 'usaha'])
             ->with('success', 'Informasi usaha berhasil diperbarui.');
-    }
-
-    // Mengambil informasi tambahan dari file JSON
-    private function ambilDataTambahan(): array
-    {
-        $disk = Storage::disk('local');
-        $path = 'tentang-usaha/informasi.json';
-
-        if (!$disk->exists($path)) {
-            return [];
-        }
-
-        $data = json_decode(
-            $disk->get($path),
-            true,
-            512,
-            JSON_THROW_ON_ERROR
-        );
-
-        return is_array($data) ? $data : [];
     }
 
     // Mengambil gambar yang sudah diunggah

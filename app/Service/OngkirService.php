@@ -2,8 +2,8 @@
 
 namespace App\Service;
 
+use App\Models\TentangUsaha;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -156,39 +156,20 @@ class OngkirService
     // Mengambil koordinat toko dari profil usaha
     private function lokasiToko(): array
     {
-        try {
-            $disk = Storage::disk('local');
+        $usaha = TentangUsaha::orderBy('id_usaha')->first();
+        $data = ($usaha ?? new TentangUsaha())->informasiTambahan();
+        $koordinat = $this->koordinat(
+            $data['longitude'] ?? null,
+            $data['latitude'] ?? null
+        );
 
-            $path = 'tentang-usaha/informasi.json';
-
-            if (! $disk->exists($path)) {
-                throw new \RuntimeException();
-            }
-
-            $data = json_decode(
-                $disk->get($path),
-                true,
-                512,
-                JSON_THROW_ON_ERROR
-            );
-
-            $koordinat = $this->koordinat(
-                $data['longitude'] ?? null,
-                $data['latitude'] ?? null
-            );
-
-            if ($koordinat === null) {
-                throw new \RuntimeException();
-            }
-
-            return $koordinat;
-
-        } catch (\Throwable $e) {
-
+        if ($koordinat === null) {
             $this->gagal(
                 'Lokasi toko belum tersedia. Silakan hubungi admin.'
             );
         }
+
+        return $koordinat;
     }
 
     // Mengikat hasil pencarian dengan alamat pelanggan
