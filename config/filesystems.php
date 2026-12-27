@@ -72,6 +72,9 @@ return [
                 '/'
             ) . '/' . env('SUPABASE_STORAGE_BUCKET'),
             'use_path_style_endpoint' => true,
+            // Supabase S3 belum mendukung checksum opsional dari AWS SDK terbaru.
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
             'throw' => true,
             'report' => false,
         ],
