@@ -1,0 +1,6 @@
+/.env*
+/*.sql
+/database/*.sqlite
+/public/hot
+/public/storage
+/storage/logs/*.log

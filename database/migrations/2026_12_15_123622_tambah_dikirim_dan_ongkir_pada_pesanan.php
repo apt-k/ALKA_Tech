@@ -7,15 +7,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    private const STATUS_AWAL = [
+        'Menunggu Penawaran', 'Penawaran Dikirim', 'Negosiasi', 'Menunggu Pembayaran',
+        'Sudah Dibayar', 'Diproses', 'Dikerjakan', 'Selesai', 'Dibatalkan',
+    ];
+
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        DB::statement("ALTER TABLE pesanan MODIFY status_pesanan ENUM(
-            'Menunggu Penawaran','Penawaran Dikirim','Negosiasi','Menunggu Pembayaran',
-            'Sudah Dibayar','Diproses','Dikerjakan','Dikirim','Selesai','Dibatalkan'
-        ) NOT NULL");
+        $status = self::STATUS_AWAL;
+        array_splice($status, 7, 0, ['Dikirim']);
+        $this->ubahStatusPesanan($status);
 
         Schema::table('pesanan', function (Blueprint $table) {
             $table->decimal('ongkir', 12, 2)->default(0)->after('total_harga');
@@ -33,9 +37,22 @@ return new class extends Migration
             $table->dropColumn('ongkir');
         });
 
-        DB::statement("ALTER TABLE pesanan MODIFY status_pesanan ENUM(
-            'Menunggu Penawaran','Penawaran Dikirim','Negosiasi','Menunggu Pembayaran',
-            'Sudah Dibayar','Diproses','Dikerjakan','Selesai','Dibatalkan'
-        ) NOT NULL");
+        $this->ubahStatusPesanan(self::STATUS_AWAL);
+    }
+
+    private function ubahStatusPesanan(array $status): void
+    {
+        $daftar = "'" . implode("', '", $status) . "'";
+
+        if (DB::getDriverName() === 'pgsql') {
+            // PostgreSQL Laravel enums use a varchar column with a CHECK constraint.
+            DB::statement("ALTER TABLE pesanan
+                DROP CONSTRAINT pesanan_status_pesanan_check,
+                ADD CONSTRAINT pesanan_status_pesanan_check CHECK (status_pesanan IN ($daftar))");
+
+            return;
+        }
+
+        DB::statement("ALTER TABLE pesanan MODIFY status_pesanan ENUM($daftar) NOT NULL");
     }
 };
