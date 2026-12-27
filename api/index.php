@@ -1,5 +1,10 @@
 <?php
 
+// Vercel terminates TLS before forwarding the request to PHP.
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? null) === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+
 $temporaryPath = sys_get_temp_dir() . '/alka-tech';
 
 if (! is_dir($temporaryPath) && ! mkdir($temporaryPath, 0700, true) && ! is_dir($temporaryPath)) {
