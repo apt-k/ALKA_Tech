@@ -179,7 +179,7 @@
             <p>Konsultasikan penyesuaian ukuran, jadwal instalasi, atau kendala pembayaran dengan tim teknis kami.</p>
         </div>
         @if ($wa)
-            <a href="https://wa.me/{{ $wa }}?text={{ rawurlencode('Halo ALKA Tech, saya ingin bertanya tentang pesanan saya.') }}"
+            <a href="https://wa.me/{{ $wa }}?text={{ rawurlencode('Halo Modern 2, saya ingin bertanya tentang pesanan saya.') }}"
                target="_blank" rel="noopener" class="btn btn-wa"><i class="bi bi-chat-dots"></i> WhatsApp CS ALKA Tech</a>
         @endif
     </section>

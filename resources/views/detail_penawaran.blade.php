@@ -171,7 +171,7 @@
                 <div class="dp-help">
                     <span><i class="bi bi-question-circle"></i> Butuh klarifikasi teknis?</span>
                     @if ($wa)
-                        <a href="https://wa.me/{{ $wa }}?text={{ rawurlencode('Halo ALKA Tech, saya ingin bertanya tentang pengajuan ' . $kode . '.') }}" target="_blank" rel="noopener">Konsultasi WhatsApp <i class="bi bi-box-arrow-up-right"></i></a>
+                        <a href="https://wa.me/{{ $wa }}?text={{ rawurlencode('Halo Modern 2, saya ingin bertanya tentang pengajuan ' . $kode . '.') }}" target="_blank" rel="noopener">Konsultasi WhatsApp <i class="bi bi-box-arrow-up-right"></i></a>
                     @endif
                 </div>
             </section>
