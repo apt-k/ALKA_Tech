@@ -28,16 +28,16 @@ class Produk extends Model
         return self::with('kategori')
             ->where(function ($query) use ($kataKunci) {
                 foreach ($kataKunci as $kata) {
-                    $pola = '%' . $kata . '%';
+                    $pola = '%' . Str::lower($kata) . '%';
 
                     $query->where(function ($subQuery) use ($pola) {
-                        $subQuery->where('nama_produk', 'like', $pola)
-                            ->orWhere('deskripsi', 'like', $pola)
-                            ->orWhere('bahan', 'like', $pola)
-                            ->orWhere('model', 'like', $pola)
-                            ->orWhere('warna', 'like', $pola)
+                        $subQuery->whereRaw('LOWER(nama_produk) LIKE ?', [$pola])
+                            ->orWhereRaw('LOWER(deskripsi) LIKE ?', [$pola])
+                            ->orWhereRaw('LOWER(bahan) LIKE ?', [$pola])
+                            ->orWhereRaw('LOWER(model) LIKE ?', [$pola])
+                            ->orWhereRaw('LOWER(warna) LIKE ?', [$pola])
                             ->orWhereHas('kategori', function ($kategoriQuery) use ($pola) {
-                                $kategoriQuery->where('nama_kategori', 'like', $pola);
+                                $kategoriQuery->whereRaw('LOWER(nama_kategori) LIKE ?', [$pola]);
                             });
                     });
                 }
