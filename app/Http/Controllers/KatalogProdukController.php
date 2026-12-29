@@ -27,20 +27,25 @@ class KatalogProdukController extends Controller
 
     public function cariProduk(Request $request)
     {
-        $keyword = (string) $request->keyword;
+        $keyword = trim((string) $request->query('keyword', ''));
         $categories = Kategori::ambilKategori();
-        $products = Produk::cariProduk($keyword);
+        $products = $keyword === ''
+            ? Produk::ambilProduk()
+            : Produk::cariProduk($keyword);
 
         if ($products->isEmpty()) {
             return view('katalog_produk', [
                 'categories' => $categories,
+                'keyword' => $keyword,
                 'pesan_error' => 'produk tidak ditemukan',
             ]);
         }
 
         return view('katalog_produk', [
             'products' => $products, 
-            'categories' => $categories]);
+            'categories' => $categories,
+            'keyword' => $keyword,
+        ]);
     }
 
     public function filterKategori($id_kategori)

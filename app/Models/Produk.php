@@ -23,8 +23,25 @@ class Produk extends Model
 
     public static function cariProduk($nama_produk)
     {
+        $kataKunci = preg_split('/\s+/', trim($nama_produk), -1, PREG_SPLIT_NO_EMPTY);
+
         return self::with('kategori')
-            ->where('nama_produk', 'like', '%' . $nama_produk . '%')
+            ->where(function ($query) use ($kataKunci) {
+                foreach ($kataKunci as $kata) {
+                    $pola = '%' . $kata . '%';
+
+                    $query->where(function ($subQuery) use ($pola) {
+                        $subQuery->where('nama_produk', 'like', $pola)
+                            ->orWhere('deskripsi', 'like', $pola)
+                            ->orWhere('bahan', 'like', $pola)
+                            ->orWhere('model', 'like', $pola)
+                            ->orWhere('warna', 'like', $pola)
+                            ->orWhereHas('kategori', function ($kategoriQuery) use ($pola) {
+                                $kategoriQuery->where('nama_kategori', 'like', $pola);
+                            });
+                    });
+                }
+            })
             ->orderByDesc('id_produk')
             ->paginate(12)
             ->withQueryString();

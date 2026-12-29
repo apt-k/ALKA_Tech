@@ -4,7 +4,7 @@
 @section('content')
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
-    $keyword = request('keyword');
+    $keyword = $keyword ?? request('keyword');
     $kategoriAktif = $categories->firstWhere('id_kategori', request()->route('id_kategori'));
 @endphp
 
