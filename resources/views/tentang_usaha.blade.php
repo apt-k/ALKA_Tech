@@ -191,7 +191,7 @@
 
                             @if($linkWhatsapp)
 
-                                <a href="{{ $linkWhatsapp . '?text=' . rawurlencode('Halo Modern 2, saya ingin mengetahui informasi lebih lanjut mengenai produk dan layanan ALKA Tech. Terima kasih.') }}"
+                                <a href="{{ $linkWhatsapp . '?text=' . rawurlencode('Halo Modern 2, saya ingin mengetahui informasi lebih lanjut mengenai produk dan layanan Modern 2. Terima kasih.') }}"
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="tentang-contact-btn">
