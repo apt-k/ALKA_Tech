@@ -202,26 +202,20 @@ class TentangUsahaController extends Controller
     // Mengambil gambar yang diunggah melalui admin
     private function ambilGambar(string $nama): ?string
     {
-        $disk = Storage::disk('public');
+        $disk = Storage::disk('supabase');
 
         try {
-
             foreach (['jpg', 'png', 'webp'] as $extension) {
-
                 $path = 'tentang-usaha/'
                     . $nama . '.' . $extension;
 
                 if ($disk->exists($path)) {
-
-                    return asset('storage/' . $path)
+                    return $disk->url($path)
                         . '?v=' . $disk->lastModified($path);
                 }
             }
-
         } catch (\Throwable $e) {
-
             report($e);
-
         }
 
         return null;

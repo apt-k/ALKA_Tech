@@ -289,21 +289,24 @@ class ProfilAdminController extends Controller
             ->with('success', 'Informasi usaha berhasil diperbarui.');
     }
 
-    // Mengambil gambar yang sudah diunggah
+
+// Mengambil gambar yang sudah diunggah
     private function ambilGambar(string $nama): ?string
     {
-        $disk = Storage::disk('public');
+        $disk = Storage::disk('supabase');
 
-        foreach (['jpg', 'png', 'webp'] as $extension) {
+        try {
+            foreach (['jpg', 'png', 'webp'] as $extension) {
+                $path = 'tentang-usaha/'
+                    . $nama . '.' . $extension;
 
-            $path = 'tentang-usaha/'
-                . $nama . '.' . $extension;
-
-            if ($disk->exists($path)) {
-
-                return asset('storage/' . $path)
-                    . '?v=' . $disk->lastModified($path);
+                if ($disk->exists($path)) {
+                    return $disk->url($path)
+                        . '?v=' . $disk->lastModified($path);
+                }
             }
+        } catch (\Throwable $e) {
+            report($e);
         }
 
         return null;
@@ -328,7 +331,7 @@ class ProfilAdminController extends Controller
         $path = $file->storeAs(
             'tentang-usaha',
             $nama . '.' . $extension,
-            'public'
+            'supabase'
         );
 
         if (!$path) {
@@ -338,18 +341,14 @@ class ProfilAdminController extends Controller
         }
 
         foreach (['jpg', 'png', 'webp'] as $formatLama) {
-
             if ($formatLama !== $extension) {
-
-                Storage::disk('public')->delete(
+                Storage::disk('supabase')->delete(
                     'tentang-usaha/'
                     . $nama . '.' . $formatLama
                 );
-
             }
         }
     }
-
     // Validasi tautan Google Maps
     private function validMapsUrl(?string $url): bool
     {
