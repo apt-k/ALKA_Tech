@@ -33,6 +33,17 @@ class RiwayatPesananController extends Controller
                     $p->status_pesanan === 'Menunggu Pembayaran',
             ],
 
+            'sudah-dibayar' => [
+                'label' => 'Sudah Dibayar',
+                'cocok' => fn ($p) =>
+                    in_array($p->status_pesanan, [
+                        'Sudah Dibayar',
+                        'Diproses',
+                        'Dikerjakan',
+                        'Dikirim',
+                    ]),
+            ],
+
             'kustom-negosiasi' => [
                 'label' => 'Kustom Dalam Negosiasi',
                 'cocok' => fn ($p) =>

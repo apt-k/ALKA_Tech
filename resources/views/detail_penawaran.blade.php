@@ -2,6 +2,7 @@
 @section('title', 'Detail Penawaran Harga')
 
 @section('content')
+<link rel="stylesheet" href="{{ asset('css/riwayat.css') }}">
 <link rel="stylesheet" href="{{ asset('css/penawaran.css') }}">
 
 @if (isset($order))
@@ -32,7 +33,7 @@
         ? ($tawar->catatan ?: 'Berikut penawaran untuk spesifikasi yang Anda ajukan. Silakan tinjau rincian biaya, kemudian terima, tolak, atau ajukan penawaran balik.')
         : 'Pengajuan Anda sudah kami terima. Admin sedang menyiapkan penawaran harga, dan rinciannya akan tampil di halaman ini.';
     $diperbarui = ($tawar?->updated_at ?? $order->updated_at)?->copy()->locale('id')->diffForHumans();
-
+    $tahap = $order->tahapPelacakan();
     $usaha = \App\Models\TentangUsaha::first();
     $wa = preg_replace('/\D+/', '', (string) $usaha?->no_telepon);
     if ($wa !== '' && str_starts_with($wa, '0')) {
@@ -111,6 +112,33 @@
                     <div><b>Catatan tambahan pemesan:</b><p>{{ $k->keterangan }}</p></div>
                 </div>
             @endif
+            <div class="dp-sec">
+                <h3>Status pengerjaan</h3>
+                <span>Diperbarui {{ $order->updated_at->copy()->locale('id')->diffForHumans() }}</span>
+            </div>
+            <div class="do-track">
+                @if ($order->status_pesanan === 'Dibatalkan')
+                    <div class="rw-cancel"><i class="bi bi-x-circle"></i> Pesanan ini dibatalkan. Pembayaran tidak tersedia.</div>
+                @else
+                    <ol class="rw-steps">
+                        @foreach ($tahap as $t)
+                            <li class="step {{ $t['state'] }}">
+                                <span class="dot-c">
+                                    @if ($t['state'] === 'done' || ($t['state'] === 'active' && $t['no'] === 1))
+                                        <i class="bi bi-check-lg"></i>
+                                    @elseif ($t['state'] === 'active')
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    @else
+                                        {{ $t['no'] }}
+                                    @endif
+                                </span>
+                                <b>{{ $t['no'] }}. {{ $t['judul'] }}</b>
+                                <small>{{ $t['sub'] }}</small>
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
+            </div>
 
             <div class="dp-admin">
                 <div class="dp-admin-t"><i class="bi bi-headset"></i> PESAN DARI ADMIN FABRIKASI</div>
